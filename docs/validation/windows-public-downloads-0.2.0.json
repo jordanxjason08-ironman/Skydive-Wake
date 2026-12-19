@@ -1,0 +1,38 @@
+{
+  "release_url": "https://github.com/jordanxjason08-ironman/Skydive-Wake/releases/tag/v0.2.0-windows-test.1",
+  "prerelease": true,
+  "ci_run": 50466858859,
+  "ci_source": "fa80bb92efb3217e46f7c266727a692eb0500cec",
+  "files": [
+    {
+      "name": "SkydiveWake-0.2.0-Windows-x64-TEST-Setup.exe",
+      "size": 187227848,
+      "sha256": "83636885153fc03061efb5a5b0712a0d61bb0c0ecc35a5e7625ba4e67afcf44f",
+      "anonymous_download": "passed"
+    },
+    {
+      "name": "SHA256SUMS-Windows.txt",
+      "size": 378,
+      "sha256": "0c1a2a1f1a71bd9033f7e25974efa97aa01060aed4531b27532f2ff1b7a658c4",
+      "anonymous_download": "passed"
+    },
+    {
+      "name": "Windows-validation.json",
+      "size": 836,
+      "sha256": "1d51c0b0bb50ef54bd15901774a531cdc6ebe088c1967ca962615bd087663a90",
+      "anonymous_download": "passed"
+    },
+    {
+      "name": "Windows-settings.png",
+      "size": 52675,
+      "sha256": "b2c5472175dff70daa1f847759c0a14f2c046c03d2005d163cb5b9e16ba58d98",
+      "anonymous_download": "passed"
+    },
+    {
+      "name": "Windows-build-input.zip",
+      "size": 130101860,
+      "sha256": "24d8325f51648b847e85776bf89bc3145c4340bb0d2bd94d96b4d4dfd2de504a",
+      "anonymous_download": "passed"
+    }
+  ]
+}

@@ -13,3 +13,5 @@
 - Windows uses only a manual workflow_dispatch build with draft-release guards; ordinary pushes never trigger it. Run appropriate checks before publishing and keep published assets immutable.
 
 Windows extension authorized: WPF/NotifyIcon, same native speech bridge/model. Manual Windows workflow only. First-release binding uses actual selected window/controls; unknown states do not trigger. CI fixture success does not establish actual Skydive/microphone/CPU compatibility. Keep release labelled experimental with explicit evidence.
+
+Windows test v0.2.0-windows-test.1 is published. CI50466858859 and full anonymous download checks passed; see docs/validation/windows-release-0.2.0.md. Actual Skydive/hardware/CPU remain unverified. Keep published assets immutable; use a new draft/version for changes. Licensed developer model input remains available.

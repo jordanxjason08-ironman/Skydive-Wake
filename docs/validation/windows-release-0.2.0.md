@@ -24,3 +24,7 @@ Windows10 2004/build19041+、Windows11，x64；安装包为自包含.NET10、WPF
 最终CI：[run50466858859](https://github.com/jordanxjason08-ironman/Skydive-Wake/actions/runs/50466858859)全部通过，编译源码fa80bb92efb3217e46f7c266727a692eb0500cec；结构化结果见[windows-native-0.2.0.json](windows-native-0.2.0.json)。安装包、截图、证据和模型输入的GitHub digest已逐项核对本地文件。公开发布与匿名下载结果在收尾日志记录。用户已授权直接发布，不要求用户试用；这不扩大自动检查实际覆盖范围。手动workflow_dispatch在开始/上传前检查目标仍是草稿，拒绝覆盖已发布版本。
 
 `Windows-build-input.zip`为开发者模型与本地合成测试输入，包含许可；不是安装包。其摘要由windows/build-input.sha256固定，模型自身摘要仍与Mac版完全一致。源代码和用户下载文件分开标注。后续构建应准备新版本草稿，保留当前测试版及Mac包供回退。
+
+## Published result
+
+Published 2026-12-19 16:51 Beijing time. Tag b3792d7089a36bfb38a1707cd5c939882f13a808; app source identical to successful CI fa80bb9. All five assets and both public README copies passed anonymous download checks: [evidence](windows-public-downloads-0.2.0.json). Setup187227848 bytes, SHA256 83636885153fc03061efb5a5b0712a0d61bb0c0ecc35a5e7625ba4e67afcf44f.

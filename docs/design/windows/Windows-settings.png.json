@@ -1,0 +1,7 @@
+{
+  "asset": "https://github.com/jordanxjason08-ironman/Skydive-Wake/releases/download/v0.2.0-windows-test.1/Windows-settings.png",
+  "sha256": "b2c5472175dff70daa1f847759c0a14f2c046c03d2005d163cb5b9e16ba58d98",
+  "origin": "Actual WPF capture by --render-ui in CI50466858859; same bytes as inspected earlier render. No private task or recording.",
+  "source": "windows/SkydiveWake.Windows/MainWindow.xaml",
+  "state": "Paused/default settings; no physical microphone tested"
+}
