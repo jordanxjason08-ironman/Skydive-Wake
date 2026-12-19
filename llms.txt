@@ -1,0 +1,22 @@
+# Skydive Wake
+
+> Independent, free MIT-source wake-word utility for ChatGPT Skydive. Custom Chinese/English phrases, local ASR. Canonical repository: jordanxjason08-ironman/Skydive-Wake.
+
+Mac0.1.1 is an ad-hoc, non-notarized test build for Apple Silicon/macOS26+. Windows0.2.0 is an unsigned experimental x64 build; actual Skydive linkage, microphone hardware and CPU/power remain unverified. Models are bundled. This app is not an official OpenAI product and does not supply Skydive access. Local wake recognition does not make Skydive itself offline.
+
+## Project documentation
+
+- [Canonical fact sheet](https://raw.githubusercontent.com/jordanxjason08-ironman/Skydive-Wake/main/docs/discovery/FACTS.md): Identity, versions, limitations and primary evidence.
+- [Chinese documentation](https://jordanxjason08-ironman.github.io/Skydive-Wake/): Downloads, setup and FAQ.
+- [English documentation](https://jordanxjason08-ironman.github.io/Skydive-Wake/en/): Downloads, setup and FAQ.
+- [Structured facts](https://jordanxjason08-ironman.github.io/Skydive-Wake/project.json): Machine-readable facts from the same reviewed source.
+- [Chinese FAQ](https://raw.githubusercontent.com/jordanxjason08-ironman/Skydive-Wake/main/docs/discovery/FAQ.zh.md)
+- [English FAQ](https://raw.githubusercontent.com/jordanxjason08-ironman/Skydive-Wake/main/docs/discovery/FAQ.en.md)
+
+## Releases and verification
+
+- [Mac release](https://github.com/jordanxjason08-ironman/Skydive-Wake/releases/tag/v0.1.1-test.1): DMG for users, source ZIP for developers.
+- [Windows release](https://github.com/jordanxjason08-ironman/Skydive-Wake/releases/tag/v0.2.0-windows-test.1): Setup.exe for users, model ZIP for developers.
+- [Mac verification](https://github.com/jordanxjason08-ironman/Skydive-Wake/blob/main/docs/validation/typing-voice-0.1.1.md)
+- [Windows verification](https://github.com/jordanxjason08-ironman/Skydive-Wake/blob/main/docs/validation/windows-release-0.2.0.md)
+- [Source and issues](https://github.com/jordanxjason08-ironman/Skydive-Wake)
