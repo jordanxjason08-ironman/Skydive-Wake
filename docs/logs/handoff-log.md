@@ -34,3 +34,5 @@
 - Kept a licensed developer model/synthetic input archive so source builds remain reproducible, updating only its pinned digest; model hashes are unchanged. Added manual-workflow draft guards before download/upload to refuse overwriting published releases. No local Mac installs or user recordings.
 
 - Added an explicit minimized-typing fixture: a recognized typing composer that is offscreen remains wakeable and is reopened before voice invocation, while active/unknown states stay protected. This closes the minimized-window path before publication and requires a package rebuild; no UI direction, model or Mac code changes.
+
+- Run50466288944 passed the full package and missing-application check. The added minimized-typing test in50466553489 then failed: UIA offscreen properties alone did not establish native minimization. Added Win32 IsIconic/IsWindowVisible alongside UIA, prioritizing confirmed hidden typing before a visible-control result. This is a bounded behavioral fix, not a blind shortcut toggle. Added .NET runtime-pack license/third-party notice collection to the installer. Final revalidation pending.

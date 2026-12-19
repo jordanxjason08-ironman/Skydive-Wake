@@ -52,7 +52,7 @@ internal static class Program {
         p=client.Ask(new("voice",settings)).GetAwaiter().GetResult();if(p.Probe?.State!=SessionKind.Active)throw new IOException("fixture active protection failed");
         var root=AutomationElement.FromHandle(new IntPtr(target.Handle));var stop=root.FindFirst(TreeScope.Descendants,new PropertyCondition(AutomationElement.AutomationIdProperty,"FixtureStop"));((InvokePattern)stop.GetCurrentPattern(InvokePattern.Pattern)).Invoke();Thread.Sleep(250);
         var wp=(WindowPattern)root.GetCurrentPattern(WindowPattern.Pattern);wp.SetWindowVisualState(WindowVisualState.Minimized);Thread.Sleep(250);
-        var hidden=client.Ask(new("probe",settings)).GetAwaiter().GetResult();if(hidden.Probe?.State!=SessionKind.Inactive)throw new IOException("hidden typing window must stay wakeable");
+        var hidden=client.Ask(new("probe",settings)).GetAwaiter().GetResult();if(hidden.Probe?.State!=SessionKind.Inactive)throw new IOException("hidden typing window must stay wakeable; observed "+hidden.Probe?.State+" / "+hidden.Error);
         wp.SetWindowVisualState(WindowVisualState.Normal);Thread.Sleep(250);
         var unknown=client.Ask(new("probe",settings with {VoiceButton=new("missing"),ActiveControl=new("missing")})).GetAwaiter().GetResult();if(unknown.Probe?.State!=SessionKind.Unknown)throw new IOException("unknown state protection failed");
         var missing=client.Ask(new("probe",settings with{TargetExecutable=Path.Combine(Path.GetTempPath(),"missing-skydive-"+Guid.NewGuid()+".exe")})).GetAwaiter().GetResult();if(missing.Probe?.State!=SessionKind.Unknown)throw new IOException("missing application protection failed");

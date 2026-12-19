@@ -38,6 +38,22 @@ $manifest=Get-Content docs/architecture/dependencies.json -Raw|ConvertFrom-Json
 foreach($row in $manifest.files|Where-Object {$_.group -in @('model','vad')}){$p=Join-Path 'build/windows/publish/Models' (Split-Path $row.file -Leaf);if((Get-FileHash $p -Algorithm SHA256).Hash.ToLower() -ne $row.sha256){throw "Model checksum mismatch: $($row.file)"}}
 Copy-Item Resources/Licenses build/windows/publish -Recurse -Force
 Copy-Item LICENSE build/windows/publish/Licenses/SkydiveWake-MIT.txt
+# Preserve the license and third-party notices carried by both .NET runtime packs.
+$cache=if($env:NUGET_PACKAGES){$env:NUGET_PACKAGES}else{Join-Path $env:USERPROFILE '.nuget/packages'}
+$dotnetRoot=Split-Path (Get-Command dotnet).Source -Parent
+foreach($component in @('Microsoft.NETCore.App.Runtime.win-x64','Microsoft.WindowsDesktop.App.Runtime.win-x64')){
+ $count=0
+ foreach($base in @((Join-Path $cache $component.ToLower()),(Join-Path $dotnetRoot "packs/$component"))){
+  foreach($versionDir in Get-ChildItem $base -Directory -ErrorAction SilentlyContinue){
+   foreach($notice in Get-ChildItem $versionDir.FullName -File | Where-Object {$_.Name -match '(?i)license|notice|third.party'}){
+    Copy-Item $notice.FullName (Join-Path 'build/windows/publish/Licenses' ($component+'-'+$versionDir.Name+'-'+$notice.Name)) -Force
+    $count++
+   }
+  }
+ }
+ if($count -eq 0){throw "Missing runtime license/notice files: $component"}
+}
+
 Copy-Item windows/INSTALL.txt build/windows/publish/INSTALL.txt
 # NuGet MIT notices are supplied by the packages' official project license.
 Copy-Item windows/NAudio-LICENSE.txt build/windows/publish/Licenses/NAudio-MIT.txt
