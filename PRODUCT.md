@@ -35,7 +35,7 @@ macos
 
 ## Evidence on Hand
 
-原生 WakeCore 的10项测试通过，覆盖配置、句内匹配、热词传递、损坏配置和打字/语音状态策略。既有20条校准、5条独立验证及低振幅回归均命中，模型权重未改。用户验收0.1.0后补充打字浮层也要唤醒语音；0.1.1已实际显示打字继续待命、命中并切换现有窗口，用户明确确认“已经进入语音”。本地App和DMG已更新，公开Developer ID、公证与GitHub Release未完成。验证范围见docs/validation/typing-voice-0.1.1.md。
+原生 WakeCore 的10项测试通过，覆盖配置、句内匹配、热词传递、损坏配置和打字/语音状态策略。既有20条校准、5条独立验证及低振幅回归均命中，模型权重未改。用户验收0.1.0后补充打字浮层也要唤醒语音；0.1.1已实际显示打字继续待命、命中并切换现有窗口，用户明确确认“已经进入语音”。本地App和DMG已更新，Developer ID签名和Apple公证尚未完成；公开测试版的下载与发布状态以README和GitHub Releases为准。验证范围见docs/validation/typing-voice-0.1.1.md。
 
 ## Product Principles
 

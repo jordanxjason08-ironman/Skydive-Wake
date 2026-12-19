@@ -1,0 +1,30 @@
+{
+  "release_url": "https://github.com/jordanxjason08-ironman/Skydive-Wake/releases/tag/v0.1.1-test.1",
+  "prerelease": true,
+  "files": [
+    {
+      "name": "SkydiveWake-15s-demo.mp4",
+      "size": 2258330,
+      "sha256": "2672b2c79a30f291b72ec4c990ea14cfb51710e579b21315e92506d76510a55d",
+      "anonymous_download": "passed"
+    },
+    {
+      "name": "SkydiveWake-0.1.1-macOS-AppleSilicon-TEST.dmg",
+      "size": 145281585,
+      "sha256": "0e4e2198d734f9a50a653e433b001c7b5c70e15d2b406e9ca7de86e79fd632fe",
+      "anonymous_download": "passed"
+    },
+    {
+      "name": "SkydiveWake-0.1.1-source.zip",
+      "size": 5455256,
+      "sha256": "647a09ab54e048c48e169b49683553278b3baa6e87eba2cc654a2e42690ce0ba",
+      "anonymous_download": "passed"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "size": 298,
+      "sha256": "93d420c7e0fc449a1267d1337e7ab0f394457f8f32762cda3f2c70d40b189d49",
+      "anonymous_download": "passed"
+    }
+  ]
+}
