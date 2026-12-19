@@ -51,5 +51,5 @@ for name in ['README.md','README.en.md']:
 for f in (ROOT/'site').rglob('*'):
     assert not f.is_symlink()
     if f.is_file() and f.suffix not in ['.ico','.jpg']:
-        s=f.read_text();assert '/Users/jasonwang' not in s and 'github_pat_' not in s and 'ghp_' not in s
+        s=f.read_text();assert '/Users/' not in s and 'github_pat_' not in s and 'ghp_' not in s
 print('Sitemap, factual source, llms, installer links, origin-robots handling and public-file scan pass')

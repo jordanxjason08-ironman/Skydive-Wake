@@ -130,4 +130,9 @@ Mac0.1.1 is an ad-hoc, non-notarized test build for Apple Silicon/macOS26+. Wind
 shutil.copyfile(ROOT/'media/demo-poster.jpg',SITE/'assets/demo-poster.jpg')
 shutil.copyfile(ROOT/'windows/SkydiveWake.Windows/AppIcon.ico',SITE/'assets/AppIcon.ico')
 (SITE / 'assets/provenance.json').write_text(json.dumps({'demo-poster.jpg':'Reused unchanged from media/demo-poster.jpg; original Mac introduction screenshot/illustration. See media/video-src/REVIEW.md.','AppIcon.ico':'Reused unchanged from windows/SkydiveWake.Windows/AppIcon.ico, existing authored wave mark; see sibling source ICO provenance.'},indent=2)+'\n')
+verification = ROOT / 'docs/discovery/indexnow.json'
+if verification.exists():
+    cfg=json.loads(verification.read_text());value=cfg['public_verification_value']
+    assert len(value)==32 and all(c in '0123456789abcdef' for c in value)
+    (SITE / (value+'.txt')).write_text(value+'\n')
 print('Built bilingual static docs, matching FAQs/JSON-LD, sitemap, fact sheet and optional llms.txt')

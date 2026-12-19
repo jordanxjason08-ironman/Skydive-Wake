@@ -1,0 +1,69 @@
+{
+  "site": "https://jordanxjason08-ironman.github.io/Skydive-Wake/",
+  "pages_run": 50469637971,
+  "deployment_commit": "51e86e81f76f9e727c8dd1a11f6bb817506e362e",
+  "checks": [
+    {
+      "url": "https://jordanxjason08-ironman.github.io/Skydive-Wake/",
+      "http": 200,
+      "local_match": true,
+      "sha256": "d751b16d5ffd1d50910904a0c9a50d69f939535c7a48ff18d8db118638e34c62"
+    },
+    {
+      "url": "https://jordanxjason08-ironman.github.io/Skydive-Wake/en/",
+      "http": 200,
+      "local_match": true,
+      "sha256": "f7d85040ec1589a0e9ae5626fcca1b6a4c857bb40f3ec0fd32e9a616b13ab5f4"
+    },
+    {
+      "url": "https://jordanxjason08-ironman.github.io/Skydive-Wake/style.css",
+      "http": 200,
+      "local_match": true,
+      "sha256": "5d5b5b96844f667f3d10d2d37f40fcad4a3ee81701ad8ffbe2dd4b82ee57295b"
+    },
+    {
+      "url": "https://jordanxjason08-ironman.github.io/Skydive-Wake/sitemap.xml",
+      "http": 200,
+      "local_match": true,
+      "sha256": "1b9761e3bb88a8e71b116777960c66a2d1e0f1e2711d202f65b6e2845d5ea800"
+    },
+    {
+      "url": "https://jordanxjason08-ironman.github.io/Skydive-Wake/project.json",
+      "http": 200,
+      "local_match": true,
+      "sha256": "7de34d5c44e44568dd06809e17a04dce69efc08a1bfd1e2ec1e629c6c85af001"
+    },
+    {
+      "url": "https://jordanxjason08-ironman.github.io/Skydive-Wake/llms.txt",
+      "http": 200,
+      "local_match": true,
+      "sha256": "2b77d928ad3f5af0c0a6ebd50469b29df05e83c045aecd7d5aeac81b09462ef2"
+    },
+    {
+      "url": "https://jordanxjason08-ironman.github.io/Skydive-Wake/facts.md",
+      "http": 200,
+      "local_match": true,
+      "sha256": "b6152d38f4db894f2ed0a190e6c89e5c3b67899d138934e4dd7d20910e5e2374"
+    },
+    {
+      "url": "https://jordanxjason08-ironman.github.io/Skydive-Wake/assets/demo-poster.jpg",
+      "http": 200,
+      "local_match": true,
+      "sha256": "de355177254bd16ac9d0c850940d46a6803e1b4f9ef1bc97ab8e732ac30e7b97"
+    },
+    {
+      "url": "https://jordanxjason08-ironman.github.io/Skydive-Wake/assets/AppIcon.ico",
+      "http": 200,
+      "local_match": true,
+      "sha256": "44f38a29f079acb156e6640957ef5dc1e1347c4411c6c6bad0f02a756ade8603"
+    }
+  ],
+  "homepage_updated_after_validation": true,
+  "indexing_claimed": false,
+  "final_deployment": {
+    "commit": "70fd167299e8175f7dfddc56c54e81d781be6aa1",
+    "run": 50470269252,
+    "status": "success",
+    "change": "Adds one public IndexNow verification file; all prior HTML/CSS/media/download URLs unchanged"
+  }
+}

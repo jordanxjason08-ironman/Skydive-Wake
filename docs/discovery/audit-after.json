@@ -1,0 +1,43 @@
+{
+  "repository": "jordanxjason08-ironman/Skydive-Wake",
+  "description": "Offline wake-word recognition for ChatGPT Skydive: custom Chinese/English phrases, macOS menu bar + experimental Windows tray. Skydive 本地语音唤醒｜自定义中文唤醒词｜Mac / Windows 测试版｜MIT开源。",
+  "homepage": "https://jordanxjason08-ironman.github.io/Skydive-Wake/",
+  "topics": [
+    "macos",
+    "open-source",
+    "swift",
+    "voice-assistant",
+    "wake-word",
+    "chatgpt",
+    "chinese-speech-recognition",
+    "local-first",
+    "menu-bar-app",
+    "offline-speech-recognition",
+    "openai",
+    "sherpa-onnx",
+    "skydive",
+    "speech-recognition",
+    "system-tray",
+    "voice-activation",
+    "voice-control",
+    "windows",
+    "wpf",
+    "skydive-wake"
+  ],
+  "pages_source": {
+    "branch": "codex/github-pages",
+    "path": "/"
+  },
+  "pages_status": "built",
+  "https_enforced": true,
+  "github_exact_project_search_found": true,
+  "google_bing_ai_indexing_confirmed": false,
+  "ranking_claimed": false,
+  "final_pages_commit": "70fd167299e8175f7dfddc56c54e81d781be6aa1",
+  "final_pages_run": 50470269252,
+  "indexnow_http_status": 202,
+  "indexnow_notification_received": true,
+  "indexnow_verification_pending": true,
+  "actual_indexing_confirmed": false,
+  "pages_deployments": 2
+}

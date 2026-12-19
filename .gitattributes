@@ -1,1 +1,4 @@
 docs/logs export-ignore
+
+site/** linguist-documentation=true
+Sources/CSpeech/include/vendor/** linguist-vendored=true

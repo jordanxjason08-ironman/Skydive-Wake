@@ -1,0 +1,6 @@
+{
+  "purpose": "Public IndexNow site-ownership verification file, designed to be publicly fetched; not an account credential or secret.",
+  "public_verification_value": "5d145a3c29ec5b5da775aca2283c49a3",
+  "endpoint": "https://api.indexnow.org/indexnow",
+  "scope": "https://jordanxjason08-ironman.github.io/Skydive-Wake/"
+}

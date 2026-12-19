@@ -1,0 +1,16 @@
+{
+  "endpoint": "https://api.indexnow.org/indexnow",
+  "content_fingerprint": "ed57ecbb88e50e561a72ab48b670916c10ea0c574b3c3bd444ca7d8d56fc0160",
+  "submitted_at": "2026-12-19T09:23:17.596688+00:00",
+  "http_status": 202,
+  "urls": [
+    "https://jordanxjason08-ironman.github.io/Skydive-Wake/",
+    "https://jordanxjason08-ironman.github.io/Skydive-Wake/en/"
+  ],
+  "public_verification_file_reachable": true,
+  "ownership_key_is_public_not_secret": true,
+  "request_received": true,
+  "verification_pending": true,
+  "indexing_confirmed": false,
+  "google_submission_claimed": false
+}
