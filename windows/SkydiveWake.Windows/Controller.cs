@@ -12,7 +12,7 @@ internal sealed class Controller : IAsyncDisposable {
     public event Action? Changed;
     public Controller(Dispatcher dispatcher,SettingsStore store,Settings settings){this.dispatcher=dispatcher;this.store=store;Settings=settings;timer=new DispatcherTimer{Interval=TimeSpan.FromSeconds(3)};timer.Tick+=async(_,_)=>await Tick();timer.Start();}
     void Set(string title,string detail){if(Status==title&&Detail==detail)return;Status=title;Detail=detail;Changed?.Invoke();}
-    static string Explain(Exception e)=>e is UnauthorizedAccessException?"麦克风访问被拒绝，请在Windows设置→隐私和安全性→麦克风中允许桌面应用访问。":e is IOException or ArgumentException?e.Message:"本地识别或设备无法启动，请确认完整安装包和麦克风可用后重试。";
+    static string Explain(Exception e)=>(e is UnauthorizedAccessException||e.HResult==unchecked((int)0x80070005))?"麦克风访问被拒绝，请在Windows设置→隐私和安全性→麦克风中允许桌面应用访问。":e is IOException or ArgumentException?e.Message:"本地识别或设备无法启动，请确认完整安装包和麦克风可用后重试。";
     async Task StopAudio(){generation++;var old=audio;audio=null;if(old!=null)await old.DisposeAsync();}
     async Task StartAudio(){if(audio!=null)return;int id=++generation;var next=new AudioListener(Settings,(text,hit)=>dispatcher.BeginInvoke(new Action(()=>{if(id!=generation||closing)return;if(testing){Transcript=text;TestHit|=hit;Changed?.Invoke();}else if(hit)_=Wake();})),e=>dispatcher.BeginInvoke(new Action(()=>{if(id==generation)_=Fail(e);})));audio=next;try{await next.Start(Settings);}catch{await StopAudio();throw;}}
     async Task Fail(Exception e){await gate.WaitAsync();try{wanted=testing=false;await StopAudio();Transcript="";Set("需要处理",Explain(e));}finally{gate.Release();}}

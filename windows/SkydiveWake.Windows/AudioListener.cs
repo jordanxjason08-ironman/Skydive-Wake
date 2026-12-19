@@ -25,6 +25,6 @@ internal sealed class AudioListener : IAsyncDisposable {
         if((ieee&&f.BitsPerSample!=32)||(!ieee&&f.BitsPerSample is not(16 or 24 or 32)))throw new IOException("当前麦克风音频格式不受支持，请选择16/24/32位PCM或32位浮点输入设备。");
         int frame=f.BlockAlign,bytes=f.BitsPerSample/8;var result=new float[length/frame];for(int i=0;i<result.Length;i++){double sum=0;for(int c=0;c<f.Channels;c++){int p=i*frame+c*bytes;sum+=ieee?BitConverter.ToSingle(data,p):bytes switch{2=>BitConverter.ToInt16(data,p)/32768.0,3=>((data[p]|data[p+1]<<8|data[p+2]<<16)<<8>>8)/8388608.0,_=>BitConverter.ToInt32(data,p)/2147483648.0};}result[i]=(float)Math.Clamp(sum/f.Channels,-1,1);}return result;
     }
-    public async ValueTask DisposeAsync(){if(Interlocked.Exchange(ref stopped,1)!=0)return;queue.Writer.TryComplete();if(capture!=null){capture.StopRecording();capture.Dispose();capture=null;}if(worker!=null)await worker;speech?.Dispose();speech=null;device?.Dispose();device=null;}
+    public async ValueTask DisposeAsync(){if(Interlocked.Exchange(ref stopped,1)!=0)return;queue.Writer.TryComplete();if(capture!=null){try{capture.StopRecording();}catch{}capture.Dispose();capture=null;}if(worker!=null)await worker;speech?.Dispose();speech=null;device?.Dispose();device=null;}
     public static (string Id,string Name)[] Devices(){using var e=new MMDeviceEnumerator();var result=new List<(string,string)>{("","系统默认麦克风")};foreach(var d in e.EnumerateAudioEndPoints(DataFlow.Capture,DeviceState.Active)){using(d)result.Add((d.ID,d.FriendlyName));}return result.ToArray();}
 }
