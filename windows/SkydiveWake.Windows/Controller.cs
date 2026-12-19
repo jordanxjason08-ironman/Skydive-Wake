@@ -23,7 +23,7 @@ internal sealed class Controller : IAsyncDisposable {
     async Task Tick(){if(closing||!await gate.WaitAsync(0))return;try{
         if(suspended)return;if(testing){if(DateTime.UtcNow<testDeadline)return;testing=false;Transcript="";await StopAudio();Set("测试已结束","已清除临时识别文字。");}
         if(!wanted)return;var reply=await Automation.Ask(new("probe",Settings));if(reply.Error!=null)throw new IOException(reply.Error);var p=reply.Probe!;
-        if(Policy.ShouldListen(p.State)){await StartAudio();Set("正在待命",p.Detail);}else{await StopAudio();Set(p.State==SessionKind.Active?"Skydive使用中":"需要处理",p.Detail);}
+        if(Policy.ShouldListen(p.State)){if(audio!=null&&Settings.MicrophoneId.Length==0&&audio.DefaultDeviceChanged)await StopAudio();await StartAudio();Set("正在待命",p.Detail);}else{await StopAudio();Set(p.State==SessionKind.Active?"Skydive使用中":"需要处理",p.Detail);}
     }catch(Exception e){wanted=false;testing=false;await StopAudio();Set("需要处理",Explain(e));}finally{gate.Release();}}
     async Task Wake(){if(closing||!await gate.WaitAsync(0))return;try{
         if(!wanted||testing||suspended)return;var r=await Automation.Ask(new("probe",Settings));if(r.Error!=null)throw new IOException(r.Error);var action=Policy.Action(r.Probe!.State);if(action==WakeAction.None)return;

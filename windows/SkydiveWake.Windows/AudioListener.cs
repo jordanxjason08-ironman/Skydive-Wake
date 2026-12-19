@@ -11,7 +11,7 @@ internal sealed class AudioListener : IAsyncDisposable {
     public async Task Start(Settings settings){
         speech=await Task.Run(()=>new Speech(settings.Phrase));
         try {
-            using var devices=new MMDeviceEnumerator();device=settings.MicrophoneId.Length==0?devices.GetDefaultAudioEndpoint(DataFlow.Capture,Role.Communications):devices.GetDevice(settings.MicrophoneId);
+            using var devices=new MMDeviceEnumerator();device=settings.MicrophoneId.Length==0?devices.GetDefaultAudioEndpoint(DataFlow.Capture,Role.Multimedia):devices.GetDevice(settings.MicrophoneId);
             capture=new WasapiCapture(device,false,40);var resampler=new MonoResampler(capture.WaveFormat.SampleRate);var batch=new List<float>();
             capture.DataAvailable+=(_,e)=>{if(Volatile.Read(ref stopped)!=0)return;try{batch.AddRange(resampler.Push(ToMono(e.Buffer,e.BytesRecorded,capture.WaveFormat)));while(batch.Count>=1280){var block=batch.GetRange(0,1280).ToArray();batch.RemoveRange(0,1280);if(!queue.Writer.TryWrite(block))throw new IOException("识别队列持续拥堵，已停止采集。请关闭高负载程序后重新开始待命。");}}catch(Exception ex){Fail(ex);}};
             capture.RecordingStopped+=(_,e)=>{if(e.Exception!=null&&Volatile.Read(ref stopped)==0)Fail(new IOException("麦克风采集已断开，请重新选择输入设备后开始待命。",e.Exception));};
@@ -26,5 +26,6 @@ internal sealed class AudioListener : IAsyncDisposable {
         int frame=f.BlockAlign,bytes=f.BitsPerSample/8;var result=new float[length/frame];for(int i=0;i<result.Length;i++){double sum=0;for(int c=0;c<f.Channels;c++){int p=i*frame+c*bytes;sum+=ieee?BitConverter.ToSingle(data,p):bytes switch{2=>BitConverter.ToInt16(data,p)/32768.0,3=>((data[p]|data[p+1]<<8|data[p+2]<<16)<<8>>8)/8388608.0,_=>BitConverter.ToInt32(data,p)/2147483648.0};}result[i]=(float)Math.Clamp(sum/f.Channels,-1,1);}return result;
     }
     public async ValueTask DisposeAsync(){if(Interlocked.Exchange(ref stopped,1)!=0)return;queue.Writer.TryComplete();if(capture!=null){try{capture.StopRecording();}catch{}capture.Dispose();capture=null;}if(worker!=null)await worker;speech?.Dispose();speech=null;device?.Dispose();device=null;}
+    public bool DefaultDeviceChanged {get{using var e=new MMDeviceEnumerator();using var current=e.GetDefaultAudioEndpoint(DataFlow.Capture,Role.Multimedia);return device!=null&&current.ID!=device.ID;}}
     public static (string Id,string Name)[] Devices(){using var e=new MMDeviceEnumerator();var result=new List<(string,string)>{("","系统默认麦克风")};foreach(var d in e.EnumerateAudioEndPoints(DataFlow.Capture,DeviceState.Active)){using(d)result.Add((d.ID,d.FriendlyName));}return result.ToArray();}
 }

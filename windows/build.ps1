@@ -15,6 +15,15 @@ if(!$lib){throw 'sherpa import library missing'}
 $cmd='call "'+$vcvars+'" && cl /nologo /LD /MT /O2 /D_CRT_SECURE_NO_WARNINGS /Dstrdup=_strdup /I Sources\CSpeech\include Sources\CSpeech\Speech.c /Fo:build\windows\Speech.obj /link /DEF:windows\native\Speech.def /OUT:build\windows\publish\SpeechBridge.dll "'+$lib.FullName+'"'
 cmd /c $cmd;Check-Exit 'native bridge compilation'
 Get-ChildItem build/windows/native -Recurse -Filter *.dll | ForEach-Object {Copy-Item $_.FullName build/windows/publish -Force}
+# The MT build must not silently depend on a system-installed VC++ runtime.
+foreach($dll in Get-ChildItem build/windows/publish -Filter *.dll){
+ $command='call "'+$vcvars+'" >nul && dumpbin /dependents "'+$dll.FullName+'"'
+ $dependencies=cmd /c $command;Check-Exit 'native DLL dependency inspection'
+ $dependencies|Add-Content build/windows/native-dependencies.txt
+ foreach($line in $dependencies){if($line -match '^\s+((?:MSVCP|VCRUNTIME|CONCRT)[A-Za-z0-9_]*\.dll)\s*$'){
+  if(!(Test-Path (Join-Path 'build/windows/publish' $Matches[1]))){throw "Unbundled native CRT dependency: $($Matches[1])"}
+ }}
+}
 $sdk=dotnet --list-sdks | Where-Object {$_ -match '^10\.'} | Select-Object -Last 1
 if(!$sdk){throw 'Preinstalled .NET10 SDK unavailable; no unapproved tool installation'}
 $version=($sdk -split ' ')[0]
