@@ -1,0 +1,25 @@
+﻿Skydive Wake - Windows x64 public test build / 公开测试版
+
+Windows 10 2004 (19041)+ / Windows 11, x64.
+This installer bundles .NET, native recognition libraries and the same Chinese/English model used on Mac. No Python or separate model installation is required.
+本安装包包含.NET、识别运行库与中英模型，不需要Python或另装模型。
+
+This unsigned test build may show Windows SmartScreen warnings. It has automated core, native recognition and fixture UI Automation checks. Actual Skydive linkage, microphone hardware and Windows CPU usage have not been validated on a user's Windows PC. Do not disable Windows protection.
+未签名测试版可能出现SmartScreen提示。自动检查与真实Skydive/麦克风实机测试不同；本版尚未验证真实联动和Windows功耗，不关闭Windows保护。
+
+1. Install and set up ChatGPT/Skydive with your eligible account. Confirm its Open Skydive shortcut is Ctrl+Shift+Space.
+2. Open Skydive Wake, set and save a wake phrase, then try the 15-second recognition-only test.
+3. Expand First connection (首次连接Skydive). In Skydive typing mode, read/select its actual overlay window and voice-start button. Manually enter voice mode, read controls again and choose a newly appearing session-only control. Save binding. The app never guesses process names or clicks unrelated windows.
+4. Start standby. Closing settings keeps the tray app running. Pause/Quit stop local recording. Existing voice sessions are preserved; typing mode keeps listening. Configure login startup only if you want it.
+
+1. 先安装并设置好Skydive，确认账号有使用资格，打开快捷键为Ctrl+Shift+Space。
+2. 设置并保存唤醒词，使用15秒试说测试识别（不操作Skydive）。
+3. 展开“首次连接Skydive”：打字模式读取并选择实际浮层窗口与开始语音按钮；手动进入语音后，再读取并选择语音模式新增的会话专属控件，保存绑定。
+4. 开始待命。关闭设置仍在托盘运行，暂停/退出停止录音。可自选登录启动。已有语音/静音/连接状态应绑定到相应会话控件；不能确认状态时不自动操作。
+
+If Skydive updates its window title or accessible controls, bind again. For device/permission errors, choose an available microphone and allow desktop microphone access in Windows Settings. Audio/test transcripts stay in memory; saved settings are at %LOCALAPPDATA%\SkydiveWake\settings.json. Uninstall retains this settings file.
+窗口名称/控件更新后需重新绑定。麦克风异常请检查设备与Windows桌面应用麦克风权限。音频与试说文字仅保留内存；卸载保留用户设置。
+
+MIT applies to project source; bundled components retain their licenses in Licenses.
+Independent community project, not an official OpenAI product. No account access or subscription is included.
+Source / Issues: https://github.com/jordanxjason08-ironman/Skydive-Wake

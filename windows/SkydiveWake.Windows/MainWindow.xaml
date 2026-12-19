@@ -1,0 +1,40 @@
+<Window x:Class="SkydiveWake.Windows.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Skydive Wake" Width="440" Height="780" MinWidth="400" MinHeight="540" Background="#f3f5f2" Foreground="#18322b" FontFamily="Segoe UI" FontSize="14" WindowStartupLocation="CenterScreen">
+<Window.Resources>
+<Style TargetType="Button"><Setter Property="MinHeight" Value="34"/><Setter Property="Padding" Value="14,6"/><Setter Property="Margin" Value="0,4,8,4"/></Style>
+<Style TargetType="TextBox"><Setter Property="MinHeight" Value="34"/><Setter Property="Padding" Value="8,5"/></Style>
+<Style TargetType="ComboBox"><Setter Property="MinHeight" Value="34"/><Setter Property="Margin" Value="0,6,0,8"/></Style>
+<Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+</Window.Resources>
+<ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="24">
+<TextBlock Text="Skydive Wake" FontSize="22" FontWeight="SemiBold"/><TextBlock Text="Windows 公开测试版 · 0.2.0" Foreground="#54695e" Margin="0,4,0,18"/>
+<TextBlock x:Name="StatusText" FontSize="18" FontWeight="SemiBold" AutomationProperties.LiveSetting="Polite"/>
+<TextBlock x:Name="DetailText" Foreground="#54695e" Margin="0,6,0,20"/>
+<Label Content="唤醒词" Target="{Binding ElementName=PhraseBox}" Padding="0,0,0,6"/>
+<TextBox x:Name="PhraseBox" FontSize="18" AutomationProperties.Name="唤醒词"/>
+<TextBlock Text="支持中文、中英混合及句内触发。例如：你好 skydive。" Foreground="#54695e" Margin="0,6,0,16"/>
+<Label Content="麦克风" Target="{Binding ElementName=MicrophoneBox}" Padding="0"/>
+<ComboBox x:Name="MicrophoneBox" DisplayMemberPath="Name" AutomationProperties.Name="麦克风"/>
+<StackPanel Orientation="Horizontal"><Button Content="刷新麦克风" Click="RefreshMicrophones"/><Button Content="保存设置" Click="SaveClick"/></StackPanel>
+<TextBlock x:Name="FeedbackText" Margin="0,6,0,8" Foreground="#54695e" AutomationProperties.LiveSetting="Polite"/>
+<StackPanel Orientation="Horizontal"><Button x:Name="TestButton" Content="测试唤醒（15秒）" Click="TestClick" Background="#215f48" Foreground="White"/><Button x:Name="ToggleButton" Content="开始待命" Click="ToggleClick"/></StackPanel>
+<TextBlock x:Name="TranscriptText" Margin="0,6,0,10"/>
+<CheckBox x:Name="ResumeBox" Content="下次启动自动待命" Margin="0,10,0,8"/>
+<CheckBox x:Name="LoginBox" Content="登录Windows时启动" Margin="0,0,0,14" Click="LoginClick"/>
+<Expander Header="首次连接 Skydive" IsExpanded="True" Margin="0,8,0,12"><StackPanel>
+<TextBlock Text="首次使用需绑定实际窗口和控件，不会自动操作你未选择的应用。请先在Skydive打字模式下读取窗口。" Foreground="#54695e" Margin="0,10,0,4"/>
+<Button Content="读取当前窗口" Click="ReadWindows"/>
+<ComboBox x:Name="WindowBox" DisplayMemberPath="Title" AutomationProperties.Name="选择Skydive窗口"/>
+<Button Content="1. 读取打字模式按钮" Click="ReadTyping"/>
+<ComboBox x:Name="VoiceBox" DisplayMemberPath="Name" AutomationProperties.Name="选择开始语音按钮"/>
+<TextBlock Text="选好开始语音按钮后，手动让Skydive进入语音，再读取语音状态。" Foreground="#54695e"/>
+<Button Content="2. 读取语音状态控件" Click="ReadActive"/>
+<ComboBox x:Name="ActiveBox" DisplayMemberPath="Name" AutomationProperties.Name="选择语音会话专属控件"/>
+<TextBlock Text="只列出语音模式新增的控件。选择结束语音、停止收听等会话专属控件，保存后可关闭此区域。" Foreground="#54695e"/>
+<Button Content="3. 保存窗口与按钮绑定" Click="BindClick"/>
+<TextBlock Text="打开Skydive的系统快捷键需为 Ctrl+Shift+Space。请在Skydive设置里确认；本工具不会修改它。" Foreground="#54695e" Margin="0,8,0,4"/>
+</StackPanel></Expander>
+<StackPanel Orientation="Horizontal"><Button Content="麦克风权限" Click="PrivacyClick"/><Button Content="退出" Click="ExitClick"/></StackPanel>
+<Separator Margin="0,10,0,10"/>
+<TextBlock Text="关闭窗口继续托盘待命；暂停或退出停止采集。音频只在内存处理。未签名测试版，Skydive真实联动尚待Windows实机验证。" Foreground="#54695e" FontSize="12"/>
+</StackPanel></ScrollViewer>
+</Window>

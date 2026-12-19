@@ -1,0 +1,45 @@
+name: Windows test package
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: windows-test-release
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch existing model input from draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force build/windows/input | Out-Null
+          gh release download v0.2.0-windows-test.1 --pattern Windows-build-input.zip --dir build/windows
+          if ($LASTEXITCODE -ne 0) { throw 'Build input unavailable' }
+          $expected=(Get-Content windows/build-input.sha256).Trim()
+          if ((Get-FileHash build/windows/Windows-build-input.zip -Algorithm SHA256).Hash.ToLower() -ne $expected) { throw 'Build input digest mismatch' }
+          Expand-Archive build/windows/Windows-build-input.zip build/windows/input
+      - name: Build and verify
+        shell: pwsh
+        run: ./windows/build.ps1
+      - name: Upload verified test artifacts to draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          gh release upload v0.2.0-windows-test.1 dist/windows/* --clobber
+          if ($LASTEXITCODE -ne 0) { throw 'Release asset upload failed' }
+      - name: Preserve diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-build-evidence
+          path: |
+            build/windows/*.json
+            build/windows/settings.png
+          if-no-files-found: ignore
+          retention-days: 7

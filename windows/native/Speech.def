@@ -1,0 +1,10 @@
+LIBRARY SpeechBridge
+EXPORTS
+sw_create
+sw_destroy
+sw_accept
+sw_endpoint
+sw_reset_segment
+sw_fed_samples
+sw_runtime_version
+sw_restart

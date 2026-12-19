@@ -11,3 +11,5 @@
 - Keep README.md and README.en.md aligned. The primary user download is the DMG, source archives are for developers. Video provenance and editable sources are in `media/video-src`.
 - Record meaningful changes and checks in both `docs/logs/development-log.md` and `handoff-log.md`; keep each below500 lines and archive both before either overflows. Logs contain public technical facts only.
 - No automatic GitHub Actions workflow is configured. Run the appropriate local checks before publishing; avoid repeated workflow-triggering pushes.
+
+Windows extension authorized: WPF/NotifyIcon, same native speech bridge/model. Manual Windows workflow only. First-release binding uses actual selected window/controls; unknown states do not trigger. CI fixture success does not establish actual Skydive/microphone/CPU compatibility. Keep release labelled experimental with explicit evidence.
