@@ -47,6 +47,7 @@ Run-App @('--replay',(Resolve-Path build/windows/input/hello.wav).Path,(Join-Pat
 $result=Get-Content build/windows/asr.json -Raw|ConvertFrom-Json
 if($result.wake_count -lt 1 -or $result.decoder_hotwords -ne 'SKYDIVE' -or $result.microphone_opened){throw 'Bundled native ASR did not match the synthetic mixed-language phrase'}
 Run-App @('--automation-self-test',(Join-Path $PWD 'build/windows/automation.json')) 'fixture automation checks'
+Run-App @('--settings-self-test',(Join-Path $PWD 'build/windows/settings-ui.json')) 'settings/background/single-instance checks' 90
 Run-App @('--render-ui',(Join-Path $PWD 'build/windows/settings.png')) 'settings rendering'
 $iscc=Get-Command ISCC.exe -ErrorAction SilentlyContinue
 if(!$iscc){$p="${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe";if(!(Test-Path $p)){throw 'Preinstalled Inno Setup missing'};$iscc=@{Source=$p}}
@@ -62,7 +63,7 @@ if(!$p.WaitForExit(90000)){$p.Kill($true);throw 'Installed ASR replay timed out'
 if($p.ExitCode -ne 0 -or (Get-Content build/windows/installed-asr.json -Raw|ConvertFrom-Json).wake_count -lt 1){throw 'Installed ASR replay failed'}
 $p=Start-Process "$installPath/unins000.exe" -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART') -PassThru -Wait
 if($p.ExitCode -ne 0){throw 'Uninstall check failed'}
-$evidence=@{version='0.2.0-windows-test.1';native_asr=$result;automation=(Get-Content build/windows/automation.json -Raw|ConvertFrom-Json);installer_smoke='passed';installed_asr='passed';real_skydive_tested=$false;microphone_hardware_tested=$false;cpu_measured=$false;sdk=$version;runner=$env:ImageVersion}
+$evidence=@{version='0.2.0-windows-test.1';native_asr=$result;automation=(Get-Content build/windows/automation.json -Raw|ConvertFrom-Json);settings_ui=(Get-Content build/windows/settings-ui.json -Raw|ConvertFrom-Json);installer_smoke='passed';installed_asr='passed';real_skydive_tested=$false;microphone_hardware_tested=$false;cpu_measured=$false;sdk=$version;runner=$env:ImageVersion}
 $evidence|ConvertTo-Json -Depth 8|Set-Content dist/windows/Windows-validation.json
 Copy-Item build/windows/settings.png dist/windows/Windows-settings.png
 Get-ChildItem dist/windows -File|Where-Object {$_.Name -ne 'SHA256SUMS-Windows.txt'}|Sort-Object Name|ForEach-Object {"$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)"}|Set-Content -Encoding ascii dist/windows/SHA256SUMS-Windows.txt

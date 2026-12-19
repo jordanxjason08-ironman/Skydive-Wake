@@ -17,11 +17,13 @@ internal static class Program {
     [STAThread]static int Main(string[] args){
         if(args.Contains("--automation-worker")){Console.InputEncoding=new System.Text.UTF8Encoding(false);Console.OutputEncoding=new System.Text.UTF8Encoding(false);return AutomationWorker.Run();}
         if(args.Contains("--replay")){try{File.WriteAllText(args[2],Speech.Replay(args[1],"你好 skydive"));return 0;}catch(Exception e){File.WriteAllText(args[2],JsonSerializer.Serialize(new{error=e.GetType().Name}));return 1;}}
+        if(args.Contains("--settings-self-test"))return SettingsUiCheck.Run(args[1]);
         if(args.Contains("--fixture"))return Fixture();
         if(args.Contains("--automation-self-test"))return AutomationCheck(args[1]);
         using var singleton=new Mutex(true,@"Local\SkydiveWake.Instance",out bool first);using var show=new EventWaitHandle(false,EventResetMode.AutoReset,@"Local\SkydiveWake.Show");if(!first){show.Set();return 0;}
         var app=new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};
-        var settingsPath=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"SkydiveWake","settings.json");var store=new SettingsStore(settingsPath);Settings settings;
+        var settingsPath=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"SkydiveWake","settings.json");if(args.Length==2&&args[0]=="--settings-fixture"){var testPath=Path.GetFullPath(args[1]);if(!testPath.StartsWith(Path.Combine(Path.GetTempPath(),"SkydiveWakeSettings-"),StringComparison.OrdinalIgnoreCase))return 2;settingsPath=Path.Combine(testPath,"settings.json");}
+        var store=new SettingsStore(settingsPath);Settings settings;
         bool corrupt=false;try{settings=store.Load();}catch{corrupt=true;settings=new();}
         // A corrupt file is never silently overwritten. Leave the original intact and ask the user to back it up.
         if(corrupt){MessageBox.Show("设置文件损坏或版本不兼容。原文件已保留，请先备份并重命名以下文件，再重新打开程序：\n"+settingsPath,"Skydive Wake");return 1;}
