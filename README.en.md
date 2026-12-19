@@ -1,8 +1,8 @@
-# Skydive Wake
+# Skydive Wake — Local Voice Wake for ChatGPT Skydive
 
-[简体中文](README.md) | **English**
+[简体中文](README.md) | **English** | [Documentation and downloads](https://jordanxjason08-ironman.github.io/Skydive-Wake/en/)
 
-Wake Skydive with a phrase. A Mac menu bar / Windows tray app with customizable wake words and local Chinese/English speech recognition. Models are included in the app. No Python setup or separate model download is needed to use the installer.
+A free, open-source local wake-word utility for ChatGPT Skydive. Customize Chinese or mixed Chinese/English phrases and match them inside a sentence. The Mac menu bar app and experimental Windows tray app bundle the model/runtime: no Python setup or cloud-ASR API key. Wake recognition runs locally; Skydive's own account and network requirements are separate.
 
 ## Windows test build
 
@@ -35,7 +35,7 @@ Automated build, synthetic native recognition, fixture automation, settings/tray
 
 [Watch or download the MP4 with Mandarin narration](https://github.com/jordanxjason08-ironman/Skydive-Wake/releases/download/v0.1.1-test.1/SkydiveWake-15s-demo.mp4). Chinese and English on-screen text. Uses real app screenshots and illustrated workflow steps; it is not a continuous live screen recording.
 
-## Start using it
+## Mac installation and first use
 
 1. Download and double-click the **DMG**.
 2. Drag **Skydive Wake.app** to your **Desktop** or **Applications** folder. Keep it in a fixed location after authorizing it.
@@ -61,6 +61,24 @@ The bundled recognizer uses one inference thread and Silero VAD to avoid full re
 The 0.1.1 typing-to-voice behavior was confirmed by the tester. Ten core tests pass. [Verification scope](docs/validation/typing-voice-0.1.1.md).
 
 The Mac binary supports **Apple Silicon Macs running macOS 26 or later**, with no Intel Mac build. Windows uses the separate installer above; see[Windows architecture and scope](docs/architecture/windows-plan.md).
+
+## Skydive wake-word FAQ
+
+### Can I use custom Chinese wake words?
+
+Yes. Save a phrase such as `你好`, `你好 skydive` or `唤醒 Skydive`. The complete phrase may occur within a sentence; an isolated utterance is not required. Recognition still depends on your microphone and acoustic conditions.
+
+### Does wake recognition work offline?
+
+This utility runs wake recognition locally without cloud ASR and does not save recognition audio or temporary test transcripts. Skydive's own network, eligibility, subscription and data handling are governed separately by OpenAI; Skydive access is not included.
+
+### Does closing the window stop background listening?
+
+After starting standby, closing this utility's settings keeps it in the Mac menu bar or Windows system tray. Pause and Quit stop capture. Windows first-use setup also requires binding actual Skydive controls.
+
+[Full English FAQ](docs/discovery/FAQ.en.md) · [Chinese FAQ](docs/discovery/FAQ.zh.md) · [Canonical facts, versions and evidence](docs/discovery/FACTS.md) · [Optional machine-readable index: llms.txt](llms.txt)
+
+Canonical repository identity: `jordanxjason08-ironman/Skydive-Wake`. Mac is a public test build; Windows is experimental. Use the linked release/validation records for requirements, signing and actual test scope.
 
 ## Build from source
 

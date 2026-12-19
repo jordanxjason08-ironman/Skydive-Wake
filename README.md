@@ -1,8 +1,8 @@
-# Skydive Wake
+# Skydive Wake — ChatGPT Skydive 语音唤醒
 
-**简体中文** | [English](README.en.md)
+**简体中文** | [English](README.en.md) | [项目说明与下载](https://jordanxjason08-ironman.github.io/Skydive-Wake/)
 
-说一句话，让 Skydive 进入语音。Mac菜单栏 / Windows托盘工具，支持自定义唤醒词、本地中英识别。模型已包含在 App 内，使用安装包无需配置 Python 或另外下载模型。
+用自定义中文或中英混合唤醒词，让 ChatGPT Skydive 进入语音。Skydive Wake 是免费开源的本地语音唤醒工具：Mac 菜单栏版与 Windows 实验托盘版，唤醒词可出现在整句话中。识别在本机运行，安装包包含模型和运行库，无需 Python 或云端 ASR API 密钥。Skydive 自身的账号与联网要求独立。
 
 ## 下载 Windows 测试版
 
@@ -37,7 +37,7 @@
 
 [播放或下载有声 MP4](https://github.com/jordanxjason08-ironman/Skydive-Wake/releases/download/v0.1.1-test.1/SkydiveWake-15s-demo.mp4)。包含中文旁白、中英画面文字；采用真实界面截图和操作流程示意，并非连续实时录屏。
 
-## 开始使用
+## Mac 安装与开始使用
 
 1. 下载并双击打开 **DMG**。
 2. 把里面的 **Skydive Wake.app** 拖到 **桌面** 或 **应用程序文件夹**。授权后建议固定存放位置。
@@ -63,6 +63,24 @@
 用户已实际确认0.1.1可从打字状态唤醒语音，10项核心测试通过。[验证范围](docs/validation/typing-voice-0.1.1.md)。
 
 Mac安装包支持 **Apple Silicon、macOS 26或更新版本**，不提供Intel Mac版本。Windows使用上方独立安装包，详见[Windows架构与范围](docs/architecture/windows-plan.md)。
+
+## Skydive 语音唤醒常见问题
+
+### 能把唤醒词改成“你好”吗？
+
+可以。保存“你好”“你好 skydive”或“唤醒 Skydive”等完整短语，支持中文和中英混合。程序在句中匹配，不要求独立成句；实际识别受麦克风和噪声影响。
+
+### 本地唤醒识别离线吗？
+
+本工具的唤醒识别离线运行，不调用云端 ASR，也不保存识别音频或临时试说文字。Skydive 自身的联网、使用资格、订阅和数据处理由 OpenAI 决定，本工具不提供这些资格。
+
+### 关闭窗口后还能语音唤醒吗？
+
+开始待命后关闭的是本工具的设置窗口，Mac 菜单栏或 Windows 托盘继续常驻。暂停和退出才停止采集。Windows 首次还需按安装说明绑定实际 Skydive 控件。
+
+[完整中文问答](docs/discovery/FAQ.zh.md) · [English FAQ](docs/discovery/FAQ.en.md) · [项目事实、版本与验证证据](docs/discovery/FACTS.md) · [机器可读资料索引 llms.txt](llms.txt)
+
+本项目唯一仓库标识为 `jordanxjason08-ironman/Skydive-Wake`。Mac 为公开测试版，Windows 为实验测试版；系统要求、签名和实际验证边界以上方下载说明及链接证据为准。
 
 ## 从源码构建
 
