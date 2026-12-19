@@ -8,8 +8,8 @@
 - Closing settings keeps standby running. Pause/Quit stop capture. Audio and test transcripts stay in memory; never commit private recordings, personal calibration data or credentials.
 - Follow the compact360pt UI and root DESIGN.md. No visual redesign is required for ordinary fixes.
 - Releases currently use an explicitly marked ad-hoc **test** DMG, not Apple-notarized software. Developer ID signing and notarization are required before advertising standard trusted distribution. Do not disable system security protections.
-- Keep README.md and README.en.md aligned. The primary user download is the DMG, source archives are for developers. Video provenance and editable sources are in `media/video-src`.
+- Keep README.md and README.en.md aligned. Primary user downloads: Mac DMG and Windows Setup.exe; source/model input archives are for developers. Video provenance and editable sources are in `media/video-src`.
 - Record meaningful changes and checks in both `docs/logs/development-log.md` and `handoff-log.md`; keep each below500 lines and archive both before either overflows. Logs contain public technical facts only.
-- No automatic GitHub Actions workflow is configured. Run the appropriate local checks before publishing; avoid repeated workflow-triggering pushes.
+- Windows uses only a manual workflow_dispatch build with draft-release guards; ordinary pushes never trigger it. Run appropriate checks before publishing and keep published assets immutable.
 
 Windows extension authorized: WPF/NotifyIcon, same native speech bridge/model. Manual Windows workflow only. First-release binding uses actual selected window/controls; unknown states do not trigger. CI fixture success does not establish actual Skydive/microphone/CPU compatibility. Keep release labelled experimental with explicit evidence.

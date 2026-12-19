@@ -4,7 +4,7 @@
 
 ## 可用性约束
 
-2026-12-19 重新核对：OpenAI 已于12月18日宣布 Skydive 上线 Windows；原先仅支持 Mac 的前提已失效。官方文档列出 Windows 10 2004/build19041+（含 Windows 11），实际入口仍取决于账号资格和逐步开放。我们的 Windows 唤醒工具仍未实现、没有安装包或实机验证，不将官方支持等同于本项目已支持。来源：[发布更新](https://openai.com/index/meet-skydive/)、[Windows使用说明](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows)、[系统要求](https://learn.chatgpt.com/docs/features/skydive)。
+2026-12-19 重新核对：OpenAI 已于12月18日宣布 Skydive 上线 Windows；原先仅支持 Mac 的前提已失效。官方文档列出 Windows 10 2004/build19041+（含 Windows 11），实际入口仍取决于账号资格和逐步开放。本项目Windows源码和测试包构建已实现；自动检查与发布结果见docs/validation/windows-release-0.2.0.md。真实Skydive联动/物理麦克风/CPU尚未实机验证，不将官方支持等同于本工具的实机验收。来源：[发布更新](https://openai.com/index/meet-skydive/)、[Windows使用说明](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows)、[系统要求](https://learn.chatgpt.com/docs/features/skydive)。
 
 ## 建议形式
 
@@ -16,7 +16,7 @@
 
 ## 分发和后续接入
 
-Windows 本地需要 .NET SDK、Windows 原生 sherpa/ONNX 运行库、WASAPI 封装与 Windows 测试机；当前 Mac 中的 dylib 无法直接变成 Windows DLL。需要新下载时先列清名称、官方来源和校验，等用户确认。可以发布自包含 x64 安装器或 MSIX，证书与实际 Windows 验证独立安排。
+构建需要.NET SDK、Windows原生sherpa/ONNX运行库、WASAPI封装与Windows构建机；当前 Mac 中的 dylib 无法直接变成 Windows DLL。需要新下载时先列清名称、官方来源和校验，等用户确认。可以发布自包含 x64 安装器或 MSIX，证书与实际 Windows 验证独立安排。
 
 Windows入口现已公开，但 LauncherAdapter 仍须在 Windows 实机核对后实现，不猜测进程名、协议或私有 API。官方文档给出的默认打开快捷键是 Ctrl+Shift+Space，可由用户修改；不能将它当成无条件的语音切换键。建议以 Windows UI Automation 检查实际打字/语音状态：无会话才打开，打字状态命中后启用麦克风，已有语音/连接/静音保持现状，未知状态保护。可在隔离测试中先接普通测试窗口验证托盘/识别，再对实际 Skydive 启动入口、控件与权限做端到端验收；测试窗口演示不代表联动已通过。
 

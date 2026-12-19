@@ -25,5 +25,6 @@ Windows10 2004及以上/Windows11、x64。安装包包含模型、运行库和.N
 - `SHA256SUMS-Windows.txt` — integrity checks / 校验
 - `Windows-validation.json` — automated evidence and unverified boundaries / 自动检查证据及边界
 - `Windows-settings.png` — actual rendered WPF settings / 实际WPF界面
+- `Windows-build-input.zip` — licensed models and synthetic test input for developers; NOT an installer / 开发者构建模型与合成测试输入，不是安装包
 
 Source remains MIT, bundled components retain their licenses. Independent community project; not an official OpenAI product. Full first-use instructions are bundled in INSTALL.txt. Windows updates changing target titles/controls may require re-binding.

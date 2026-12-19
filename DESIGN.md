@@ -167,3 +167,7 @@ TextField 使用 `.roundedBorder`，主按钮使用 `.borderedProminent`，常�
 - **Don't** 新增品牌隐喻、字体、第二套配色或装饰性持续动画。
 - **Don't** 从 Retina 截图直接复制像素尺寸，或把系统状态色冻结为自定义颜色。
 - **Don't** 用示例状态冒充真实监听，或把关闭设置窗口等同于暂停采集。
+
+## Windows native adaptation
+
+The authorized Windows extension preserves B's palette and compact single-column form using WPF/Segoe UI, native focus, a scrollable resizable window and tray controls. Its440-DIP window translates the menu-bar panel into Windows conventions. A first-use actual-control binding section is required because Windows Skydive controls have not been observed on a user machine. Runtime status and experimental boundaries stay explicit. Surface and actual-render review: docs/design/windows/surface-brief.md and review.md. The existing icon is reused with ICO provenance. No mobile/browser layout is shipped.

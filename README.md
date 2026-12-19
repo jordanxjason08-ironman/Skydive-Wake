@@ -2,7 +2,17 @@
 
 **简体中文** | [English](README.en.md)
 
-说一句话，让 Skydive 进入语音。原生 macOS 菜单栏工具，支持自定义唤醒词、本地中英识别。模型已包含在 App 内，使用安装包无需配置 Python 或另外下载模型。
+说一句话，让 Skydive 进入语音。Mac菜单栏 / Windows托盘工具，支持自定义唤醒词、本地中英识别。模型已包含在 App 内，使用安装包无需配置 Python 或另外下载模型。
+
+## 下载 Windows 测试版
+
+**[点击下载 Windows x64 安装包 — Setup.exe](https://github.com/jordanxjason08-ironman/Skydive-Wake/releases/download/v0.2.0-windows-test.1/SkydiveWake-0.2.0-Windows-x64-TEST-Setup.exe)**
+
+支持Windows10 2004/build19041+及Windows11、x64。安装包包含.NET运行时、模型和识别库，无需Python或另装模型。安装向导使用英文，附中英双语说明，App设置界面为中文。
+
+这是**未签名的实验测试版**，可能出现SmartScreen提示。首次需按[Windows安装说明](windows/INSTALL.txt)绑定实际Skydive浮层、开始语音按钮和语音会话专属控件；打开Skydive的快捷键需为`Ctrl+Shift+Space`。关闭设置继续托盘待命，已有确认的语音会话会释放本地识别器，未知状态不操作。
+
+自动构建、包内中英识别、测试窗口控件操作、设置/托盘生命周期和安装卸载检查的实际结果见[Windows验证记录](docs/validation/windows-release-0.2.0.md)。**真实Skydive联动、物理麦克风与Windows CPU/功耗尚未实机验证**，不套用Mac数据。Mac版与原有安装包保持独立。
 
 ## 下载 Mac 安装包
 
@@ -20,6 +30,8 @@
 [查看完整 Release 和全部文件](https://github.com/jordanxjason08-ironman/Skydive-Wake/releases/tag/v0.1.1-test.1)
 
 ## 15秒演示
+
+以下视频展示Mac版；Windows设置界面见Windows Release中的截图。
 
 [![Skydive Wake 15秒演示](media/demo-preview.gif)](https://github.com/jordanxjason08-ironman/Skydive-Wake/releases/download/v0.1.1-test.1/SkydiveWake-15s-demo.mp4)
 
@@ -50,7 +62,7 @@
 
 用户已实际确认0.1.1可从打字状态唤醒语音，10项核心测试通过。[验证范围](docs/validation/typing-voice-0.1.1.md)。
 
-当前安装包支持 **Apple Silicon、macOS 26或更新版本**。暂不提供 Intel 或 Windows 安装包。[Windows 托盘方案](docs/architecture/windows-plan.md)。
+Mac安装包支持 **Apple Silicon、macOS 26或更新版本**，不提供Intel Mac版本。Windows使用上方独立安装包，详见[Windows架构与范围](docs/architecture/windows-plan.md)。
 
 ## 从源码构建
 

@@ -1,6 +1,6 @@
 # Skydive Wake · PRD
 
-版本：0.1，2026-12-19。功能、免费 MIT 开源与首版技术范围已确认；用户已选 B 紧凑菜单面板。原生 App 与本地 ad-hoc DMG 已实现，公开签名公证/发布尚未完成；实现与验收分别记录。
+版本：0.1，2026-12-19。功能、免费 MIT 开源与首版技术范围已确认；用户已选 B 紧凑菜单面板。原生 App 与本地 ad-hoc DMG 已实现，Mac公开测试版已发布，签名公证未完成；Windows扩展的检查与发布记录见相应证据，实现与验收分开记录。
 
 ## 用户、问题与价值
 
@@ -32,7 +32,7 @@
 
 ## 范围外
 
-Windows 本轮只出方案；Intel、手机、跨电脑远程唤醒、账户/支付、云端 ASR、自动发送任务、修改 Skydive 内部代码、个人训练录音随包分发均不在首版。不是 OpenAI 官方产品，不包含 Skydive 资格或订阅。
+Windows范围已由下方扩展替代；Intel Mac、手机、跨电脑远程唤醒、账户/支付、云端 ASR、自动发送任务、修改 Skydive 内部代码、个人训练录音随包分发均不在首版。不是 OpenAI 官方产品，不包含 Skydive 资格或订阅。
 
 ## 分发与商业模式
 
@@ -52,3 +52,7 @@ GitHub仓库为jordanxjason08-ironman/Skydive-Wake，提供DMG、校验值、源
 ## 待决策/外部条件
 
 B版UI、MIT、技术路线和公开仓库已确认；尚缺正式签名和公证身份。性能以分状态实测为准。
+
+## Windows extension - confirmed 2026-12-19
+
+User authorized a Windows x64 tray app and direct test publication, plus build-runner dependency downloads. Preserve B and existing local phrase/hotword/VAD policy. Use WPF/NotifyIcon, WASAPI, the existing C bridge, bounded memory queue and a persistent timeout-controlled UIA helper. First use binds actual window/title/executable and typing/voice controls; no private process names or protocol assumptions. Unknown/inaccessible/missing targets trigger no automation. Publish an unsigned self-contained per-user Setup.exe after core/native/fixture/settings lifecycle/install round-trip checks. Actual Skydive linkage, microphone hardware and CPU remain unverified. Mac app, permissions and user settings remain unchanged.

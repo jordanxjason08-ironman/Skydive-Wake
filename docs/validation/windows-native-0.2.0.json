@@ -1,0 +1,30 @@
+{
+  "settings_ui": {
+    "invalid_phrase_error": "passed",
+    "valid_phrase_persistence": "passed",
+    "close_keeps_background": "passed",
+    "single_instance_reopens": "passed",
+    "quit": "passed",
+    "microphone_opened": false
+  },
+  "runner": "20261213.340.1",
+  "microphone_hardware_tested": false,
+  "native_asr": {
+    "wake_count": 1,
+    "decoder_hotwords": "SKYDIVE",
+    "runtime": "1.28.2",
+    "microphone_opened": false
+  },
+  "sdk": "10.0.405",
+  "version": "0.2.0-windows-test.1",
+  "automation": {
+    "fixture_ui_automation": "passed",
+    "missing_application_protection": "passed",
+    "hidden_typing_wake_policy": "passed",
+    "real_skydive_tested": false
+  },
+  "installer_smoke": "passed",
+  "installed_asr": "passed",
+  "real_skydive_tested": false,
+  "cpu_measured": false
+}

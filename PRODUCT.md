@@ -4,9 +4,9 @@
 
 ## Platform
 
-macos
+adaptive
 
-原生桌面 App，首版 Apple Silicon、macOS 26+；Windows 本轮仅提供方案，不包含 Windows 实现。此处明确写实际平台，避免将桌面工具误标为手机或网页产品。
+原生桌面App：Mac版为Apple Silicon/macOS26+；Windows版为WPF托盘测试版（Windows10 2004+/11 x64）。adaptive在此表示两个原生桌面平台，不是手机或网页。Windows真实Skydive/麦克风硬件与CPU验证仍未完成，状态见Windows发布证据。
 
 ## Stack
 
@@ -14,7 +14,7 @@ macos
 
 ## Users
 
-已具备 Skydive 使用资格并在 Mac 安装了 ChatGPT/Skydive，希望通过说话开启语音、免去手动动作的用户。
+已具备 Skydive 使用资格并在Mac或Windows安装了ChatGPT/Skydive，希望通过说话开启语音、免去手动动作的用户。
 
 ## Product Purpose
 
@@ -43,3 +43,5 @@ macos
 - 已有语音会话保持原状，打字模式命中后可进入语音，未知结果给出具体处理建议。
 - 设置简单，配置与识别实际使用的词保持一致。
 - 将本机验证、可移植安装包、签名公证和公开发布分开报告。
+
+Windows extension: WPF settings/NotifyIcon, WASAPI, same C speech bridge/model, actual-control binding, persistent timeout-controlled UIA worker. Manual workflow only; no push-triggered builds. Installer and evidence status are recorded in docs/validation/windows-release-0.2.0.md. No Windows CPU claim is inferred from Mac evidence.

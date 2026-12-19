@@ -2,7 +2,17 @@
 
 [简体中文](README.md) | **English**
 
-Wake Skydive with a phrase. A native macOS menu bar app with customizable wake words and local Chinese/English speech recognition. Models are included in the app. No Python setup or separate model download is needed to use the installer.
+Wake Skydive with a phrase. A Mac menu bar / Windows tray app with customizable wake words and local Chinese/English speech recognition. Models are included in the app. No Python setup or separate model download is needed to use the installer.
+
+## Windows test build
+
+**[Download Windows x64 Setup.exe](https://github.com/jordanxjason08-ironman/Skydive-Wake/releases/download/v0.2.0-windows-test.1/SkydiveWake-0.2.0-Windows-x64-TEST-Setup.exe)**
+
+Windows10 version2004/build19041+ or Windows11, x64. The installer bundles.NET, native recognition and the same Chinese/English models; no Python or separate model installation is needed. The installer UI is English, installation instructions are bilingual and the settings UI is Chinese.
+
+**Unsigned experimental build; SmartScreen may warn.** First bind the actual Skydive overlay and its typing/voice controls, following[Windows installation instructions](windows/INSTALL.txt). The Open Skydive shortcut must be`Ctrl+Shift+Space`. Closing settings keeps the tray app running. Confirmed voice sessions release local capture; unknown states trigger no automation.
+
+Automated build, synthetic native recognition, fixture automation, settings/tray lifecycle and install/uninstall evidence is recorded in[Windows validation](docs/validation/windows-release-0.2.0.md). **Actual Skydive linkage, physical microphone input and Windows CPU/power have not been tested on a user's Windows PC.** Mac measurements do not establish Windows performance. The existing Mac release is unchanged.
 
 ## Download the Mac app
 
@@ -50,7 +60,7 @@ The bundled recognizer uses one inference thread and Silero VAD to avoid full re
 
 The 0.1.1 typing-to-voice behavior was confirmed by the tester. Ten core tests pass. [Verification scope](docs/validation/typing-voice-0.1.1.md).
 
-The current binary supports **Apple Silicon Macs running macOS 26 or later**. There is no Intel or Windows installer yet. [Windows tray architecture plan](docs/architecture/windows-plan.md).
+The Mac binary supports **Apple Silicon Macs running macOS 26 or later**, with no Intel Mac build. Windows uses the separate installer above; see[Windows architecture and scope](docs/architecture/windows-plan.md).
 
 ## Build from source
 
