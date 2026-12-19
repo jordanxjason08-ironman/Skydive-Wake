@@ -17,6 +17,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: pwsh
         run: |
+          $draft=gh release view v0.2.0-windows-test.1 --json isDraft --jq .isDraft
+          if ($LASTEXITCODE -ne 0 -or $draft -ne 'true') { throw 'This workflow only updates an unpublished draft; published releases are immutable' }
           New-Item -ItemType Directory -Force build/windows/input | Out-Null
           gh release download v0.2.0-windows-test.1 --pattern Windows-build-input.zip --dir build/windows
           if ($LASTEXITCODE -ne 0) { throw 'Build input unavailable' }
@@ -31,6 +33,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: pwsh
         run: |
+          $draft=gh release view v0.2.0-windows-test.1 --json isDraft --jq .isDraft
+          if ($LASTEXITCODE -ne 0 -or $draft -ne 'true') { throw 'Refusing to overwrite a published release' }
           gh release upload v0.2.0-windows-test.1 dist/windows/* --clobber
           if ($LASTEXITCODE -ne 0) { throw 'Release asset upload failed' }
       - name: Preserve diagnostic evidence

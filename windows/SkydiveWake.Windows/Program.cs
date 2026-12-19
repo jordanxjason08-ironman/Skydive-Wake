@@ -51,6 +51,7 @@ internal static class Program {
         client.Ask(new("voice",settings)).GetAwaiter().GetResult();Thread.Sleep(250);p=client.Ask(new("probe",settings)).GetAwaiter().GetResult();if(p.Probe?.State!=SessionKind.Active)throw new IOException("fixture voice invocation failed");
         p=client.Ask(new("voice",settings)).GetAwaiter().GetResult();if(p.Probe?.State!=SessionKind.Active)throw new IOException("fixture active protection failed");
         var unknown=client.Ask(new("probe",settings with {VoiceButton=new("missing"),ActiveControl=new("missing")})).GetAwaiter().GetResult();if(unknown.Probe?.State!=SessionKind.Unknown)throw new IOException("unknown state protection failed");
-        File.WriteAllText(output,JsonSerializer.Serialize(new{fixture_ui_automation="passed",real_skydive_tested=false}));return 0;
+        var missing=client.Ask(new("probe",settings with{TargetExecutable=Path.Combine(Path.GetTempPath(),"missing-skydive-"+Guid.NewGuid()+".exe")})).GetAwaiter().GetResult();if(missing.Probe?.State!=SessionKind.Unknown)throw new IOException("missing application protection failed");
+        File.WriteAllText(output,JsonSerializer.Serialize(new{fixture_ui_automation="passed",missing_application_protection="passed",real_skydive_tested=false}));return 0;
     }catch(Exception e){File.WriteAllText(output,JsonSerializer.Serialize(new{error=e.Message}));return 1;}finally{if(!fixture.HasExited)fixture.Kill(true);}}
 }
