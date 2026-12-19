@@ -32,3 +32,5 @@
 
 - Run50465698135 passed all checks, including real WPF save validation/persistence, close-to-tray, single-instance reopening, quit and installer round trip. Final review found missing/moved target executables and inaccessible matching windows could otherwise appear inactive; added unknown-state protection and a missing-application fixture assertion, requiring one final run.
 - Kept a licensed developer model/synthetic input archive so source builds remain reproducible, updating only its pinned digest; model hashes are unchanged. Added manual-workflow draft guards before download/upload to refuse overwriting published releases. No local Mac installs or user recordings.
+
+- Added an explicit minimized-typing fixture: a recognized typing composer that is offscreen remains wakeable and is reopened before voice invocation, while active/unknown states stay protected. This closes the minimized-window path before publication and requires a package rebuild; no UI direction, model or Mac code changes.
