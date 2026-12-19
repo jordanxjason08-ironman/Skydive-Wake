@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skydive Wake · 侧栏设置探索性原型</title>
+<style>
+:root{color-scheme:light;--bg:#f3f5f2;--ink:#18322b;--green:#215f48;--muted:#52655c;--line:#d6dfd6;--surface:#fafbf8}
+*{box-sizing:border-box}
+body{margin:0;width:900px;height:640px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-serif;font-size:13px;line-height:1.5;-webkit-font-smoothing:antialiased}
+::selection{background:#c8dfcf;color:var(--ink)}
+button,input{font:inherit;color:inherit;accent-color:var(--green)}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #88ab96;outline-offset:3px}
+.window{position:absolute;left:70px;top:54px;width:760px;height:510px;display:grid;grid-template-columns:188px 1fr;border-radius:13px;overflow:hidden;background:var(--surface);box-shadow:0 17px 45px #18322b24}
+.sidebar{background:#e7eee5;padding:19px 14px;display:flex;flex-direction:column}
+.lights{display:flex;gap:8px;margin:0 0 28px 7px;height:12px}
+.lights span{width:12px;height:12px;border-radius:50%;background:#c1cec0}
+.lights span:first-child{background:#d49287}.lights span:nth-child(2){background:#dbbd7e}.lights span:nth-child(3){background:#98bba0}
+.app-name{font-size:14px;font-weight:650;padding:0 10px;margin:0 0 19px}
+nav{display:grid;gap:4px}
+nav button{width:100%;text-align:left;border:0;background:transparent;border-radius:7px;padding:8px 12px;color:#385145}
+nav button[aria-current="page"]{background:#cbdccc;color:var(--ink);font-weight:600}
+nav button:hover{background:#d4e1d3}
+.sidebar-note{margin:auto 10px 1px;color:#49604f;font-size:12px;line-height:1.65}
+.sidebar-note strong{display:block;font-size:12px;color:#274b38;font-weight:550;margin-bottom:3px}
+.main{display:flex;flex-direction:column;min-width:0}
+.toolbar{height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-bottom:1px solid var(--line)}
+h1{font-size:15px;font-weight:650;margin:0}
+.status{font-size:12px;color:var(--green);display:flex;align-items:center;gap:6px}
+.dot{width:6px;height:6px;border-radius:50%;background:#397453}
+.content{padding:26px 30px 0;flex:1}
+h2{font-size:20px;line-height:1.3;letter-spacing:-.02em;font-weight:650;margin:0 0 8px}
+p{margin:0;color:var(--muted)}
+.intro{font-size:12px;line-height:1.7;max-width:43ch}
+.form{margin-top:23px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.field{padding:17px 18px 15px}
+label{display:block;font-weight:550;font-size:12px;margin-bottom:8px}
+.input-row{display:flex;gap:9px}
+input[type="text"]{width:100%;min-width:0;height:32px;padding:5px 9px;border:1px solid #b6c5b8;border-radius:5px;background:#fff;font-size:14px;caret-color:var(--green)}
+input[type="text"]:hover{border-color:#7f9a85}
+.primary{border:1px solid #215f48;background:var(--green);color:#fff;border-radius:5px;padding:5px 13px;white-space:nowrap;font-size:12px;min-height:32px;font-weight:550}
+.primary:hover{background:#184a37}
+.hint{font-size:12px;line-height:1.6;margin-top:8px;color:#52655c}
+.test{border-top:1px solid var(--line);padding:14px 18px;display:flex;gap:18px;align-items:center;justify-content:space-between;background:#f6f8f3;border-radius:0 0 8px 8px}
+.test strong{display:block;font-size:12px;font-weight:550;margin-bottom:3px}
+.test p{font-size:12px}
+.secondary{border:1px solid #bbc9bc;background:#fff;border-radius:5px;padding:4px 10px;min-height:28px;font-size:12px;white-space:nowrap;box-shadow:0 1px 2px #18322b09}
+.secondary:hover{background:#edf3e9}
+.session{margin-top:21px;display:flex;gap:10px;align-items:flex-start}
+.session svg{width:16px;height:16px;flex:none;stroke:#4a6953;stroke-width:1.5;fill:none;margin-top:1px}
+.session p{font-size:12px;line-height:1.75}
+.footer{height:58px;display:flex;align-items:center;padding:0 30px;border-top:1px solid var(--line);background:#f4f7f0;color:#4a6251;font-size:12px}
+.prototype{position:absolute;left:70px;right:70px;top:585px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#53665b}
+.prototype strong{font-weight:500;color:#385443}
+</style>
+</head>
+<body>
+<section class="window" aria-label="Skydive Wake 设置窗口">
+  <aside class="sidebar">
+    <div class="lights" aria-hidden="true"><span></span><span></span><span></span></div>
+    <p class="app-name">Skydive Wake</p>
+    <nav aria-label="设置分类">
+      <button type="button" aria-current="page">唤醒</button>
+      <button type="button">麦克风</button>
+      <button type="button">权限与启动</button>
+      <button type="button">关于</button>
+    </nav>
+    <p class="sidebar-note"><strong>菜单栏中随时可用</strong>暂停和退出会停止采集。<br>免费开源 · MIT</p>
+  </aside>
+  <main class="main">
+    <header class="toolbar"><h1>唤醒</h1><span class="status"><span class="dot" aria-hidden="true"></span>待命中 · 示例</span></header>
+    <div class="content">
+      <h2>说一句，开始对话。</h2>
+      <p class="intro">设置你习惯的唤醒词。识别到这句话后，Skydive Wake 会尝试唤起 Skydive。</p>
+      <div class="form">
+        <div class="field">
+          <label for="phrase">唤醒词</label>
+          <div class="input-row"><input id="phrase" type="text" value="你好" spellcheck="false" aria-describedby="phrase-hint"><button type="button" class="primary">保存唤醒词</button></div>
+          <p class="hint" id="phrase-hint">例如「你好」。保存后使用新的唤醒词。</p>
+        </div>
+        <div class="test">
+          <div><strong>试说「你好」</strong><p>等待测试 · 此处展示测试状态示例</p></div>
+          <button type="button" class="secondary">测试唤醒词</button>
+        </div>
+      </div>
+      <div class="session">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="4" width="13" height="12" rx="2"/><path d="M3.5 8h13M7 6h.01M9 6h.01"/></svg>
+        <p>已有 Skydive 活动会话时保持当前会话。<br>没有活动会话时，命中唤醒词才尝试打开并确认 Listening。</p>
+      </div>
+    </div>
+    <footer class="footer">关闭设置窗口后，仍会在菜单栏保持待命。</footer>
+  </main>
+</section>
+<div class="prototype"><strong>探索性原型 · 状态为示例</strong><span>界面控件仅作展示 · 未接入麦克风</span></div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Skydive Wake — contributor notes
+
+- Native SwiftUI/AppKit menu bar app, Apple Silicon, macOS26+. Project code MIT; model/runtime licenses are separate.
+- `Sources/WakeCore` owns configuration, normalization, matching, decoder hotwords and session policy. `Sources/CSpeech` wraps sherpa-onnx/Silero. `Sources/SkydiveWake` owns native audio, state and UI.
+- Build using `MODEL_DIR`, `RUNTIME_DIR`, `VAD_MODEL` and `scripts/build-app.sh`; then `swift test` and `scripts/package-dmg.sh`. Exact versions and digests are in `docs/architecture/dependencies.json`; no automatic dependency downloads.
+- `com.openai.sky.dive` is the target. Inactive: listen and open on match. Typing composer: keep listening and enable voice on match without reopening. Existing voice/connecting/muted or unconfirmed session: leave it as-is. Use only observed Speak/Unmute controls with bounded waits.
+- English decoder hotwords are independently uppercased (`SKYDIVE`); matching still requires the configured full phrase. Do not replace misrecognized transcript strings to fake a match or change weights without evidence.
+- Closing settings keeps standby running. Pause/Quit stop capture. Audio and test transcripts stay in memory; never commit private recordings, personal calibration data or credentials.
+- Follow the compact360pt UI and root DESIGN.md. No visual redesign is required for ordinary fixes.
+- Releases currently use an explicitly marked ad-hoc **test** DMG, not Apple-notarized software. Developer ID signing and notarization are required before advertising standard trusted distribution. Do not disable system security protections.
+- Keep README.md and README.en.md aligned. The primary user download is the DMG, source archives are for developers. Video provenance and editable sources are in `media/video-src`.
+- Record meaningful changes and checks in both `docs/logs/development-log.md` and `handoff-log.md`; keep each below500 lines and archive both before either overflows. Logs contain public technical facts only.
+- No automatic GitHub Actions workflow is configured. Run the appropriate local checks before publishing; avoid repeated workflow-triggering pushes.

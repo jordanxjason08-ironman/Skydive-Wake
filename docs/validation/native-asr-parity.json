@@ -1,0 +1,62 @@
+{
+  "before": [
+    {
+      "phrase": "唤醒 Skydive",
+      "hits": 15,
+      "total": 20,
+      "daifu_outputs": 1
+    },
+    {
+      "phrase": "唤醒 SKYDIVE",
+      "hits": 15,
+      "total": 20,
+      "daifu_outputs": 1
+    },
+    {
+      "phrase": "SKYDIVE",
+      "hits": 20,
+      "total": 20,
+      "daifu_outputs": 0
+    },
+    {
+      "phrase": "skydive",
+      "hits": 15,
+      "total": 20,
+      "daifu_outputs": 1
+    }
+  ],
+  "after": [
+    {
+      "split": "calibration",
+      "samples": 20,
+      "amplitude": 1,
+      "hits": 20,
+      "daifu_outputs": 0
+    },
+    {
+      "split": "calibration",
+      "samples": 20,
+      "amplitude": 0.2,
+      "hits": 20,
+      "daifu_outputs": 0
+    },
+    {
+      "split": "validation",
+      "samples": 5,
+      "amplitude": 1,
+      "hits": 5,
+      "daifu_outputs": 0
+    },
+    {
+      "split": "validation",
+      "samples": 5,
+      "amplitude": 0.2,
+      "hits": 5,
+      "daifu_outputs": 0
+    }
+  ],
+  "policy": "English hotwords are extracted independently and uppercased; matcher still requires the user-configured complete phrase",
+  "weights_changed": false,
+  "new_user_recordings_saved": false,
+  "live_ui_confirmation": "User spoke the configured mixed phrase; native UI displayed heard and a keyword hit after fix"
+}

@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-19",
+  "host": "Apple M5 Pro, 15 cores, macOS 26.6.2 arm64",
+  "method": "proc_pid_rusage cumulative user+system time with Mach timebase conversion; includes reaped child CPU; 100 percent equals one logical core",
+  "tool": "scripts/measure-cpu.c",
+  "samples": [
+    {
+      "state": "Skydive existing active session; local audio/model released; settings hidden",
+      "seconds": 20.005,
+      "cpu_percent": 0.139,
+      "children_cpu_percent": 0,
+      "footprint_mib": 30.67,
+      "build": "native local build before final panel-only layout correction"
+    },
+    {
+      "state": "explicit 15-second microphone test; 5-second live capture window after preparation; current room, no prompted speech",
+      "seconds": 5.005,
+      "cpu_percent": 0.886,
+      "children_cpu_percent": 0,
+      "footprint_mib": 568.63,
+      "build": "final installed native local build",
+      "evidence": "same PID observed with approximately 591 MiB resident memory during sample, test later restored existing-session supervision and released model"
+    },
+    {
+      "state": "paused; local capture stopped, model released; settings hidden",
+      "seconds": 8.005,
+      "cpu_percent": 0.003,
+      "children_cpu_percent": 0,
+      "footprint_mib": 199.66,
+      "build": "final installed native local build after live test"
+    }
+  ],
+  "final_existing_session_sample": {
+    "state": "existing Skydive session, settings closed, resumed enabled guardian, same installed PID after test and pause checks",
+    "seconds": 20.005,
+    "cpu_percent": 0.043,
+    "children_cpu_percent": 0,
+    "footprint_mib": 55.75,
+    "build": "final installed native local build"
+  },
+  "post_user_acceptance_sample": {
+    "date": "2026-12-19",
+    "state": "current installed background process after user reported all tests passed; no microphone or Skydive session changes induced for measurement",
+    "seconds": 60.005,
+    "cpu_percent": 0.119,
+    "children_cpu_percent": 0,
+    "footprint_mib": 55.72,
+    "build": "same user-accepted installed native local build"
+  },
+  "typing_wake_0_1_1_sample": {
+    "date": "2026-12-19",
+    "state": "background typing standby and typing-to-voice validation period; local ASR loaded; not a voice-session-only supervision sample",
+    "seconds": 30.005,
+    "cpu_percent": 0.865,
+    "children_cpu_percent": 0,
+    "footprint_mib": 648.8,
+    "build": "0.1.1 installed local build"
+  },
+  "limits": [
+    "Short live test is not a long-duration full-guardian quiet-standby measurement: normal supervision yields to the explicit test.",
+    "No peak CPU, sustained speech CPU, watts, battery runtime or other hardware performance inferred.",
+    "Skydive itself and system audio services are separate processes and excluded.",
+    "Earlier 8-second 0.050 percent sample is discarded as microphone state was not established; cannot label it live listening."
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T17:43:27.453816+00:00",
+  "title": "Design System: Skydive Wake",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "深绿操作色",
+        "tonalRamp": [
+          "oklch(15% 0.0223 165.32)",
+          "oklch(26% 0.0484 165.32)",
+          "oklch(38% 0.0670 165.32)",
+          "oklch(49% 0.0745 165.32)",
+          "oklch(61% 0.0745 165.32)",
+          "oklch(72% 0.0670 165.32)",
+          "oklch(84% 0.0447 165.32)",
+          "oklch(95% 0.0149 165.32)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "深绿墨色",
+        "tonalRamp": [
+          "oklch(15% 0.0105 174.42)",
+          "oklch(26% 0.0227 174.42)",
+          "oklch(38% 0.0314 174.42)",
+          "oklch(49% 0.0349 174.42)",
+          "oklch(61% 0.0349 174.42)",
+          "oklch(72% 0.0314 174.42)",
+          "oklch(84% 0.0209 174.42)",
+          "oklch(95% 0.0070 174.42)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "绿灰说明色",
+        "tonalRamp": [
+          "oklch(15% 0.0092 162.25)",
+          "oklch(26% 0.0199 162.25)",
+          "oklch(38% 0.0276 162.25)",
+          "oklch(49% 0.0306 162.25)",
+          "oklch(61% 0.0306 162.25)",
+          "oklch(72% 0.0276 162.25)",
+          "oklch(84% 0.0184 162.25)",
+          "oklch(95% 0.0061 162.25)"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "浅绿灰底",
+        "tonalRamp": [
+          "oklch(15% 0.0013 134.85)",
+          "oklch(26% 0.0029 134.85)",
+          "oklch(38% 0.0040 134.85)",
+          "oklch(49% 0.0045 134.85)",
+          "oklch(61% 0.0045 134.85)",
+          "oklch(72% 0.0040 134.85)",
+          "oklch(84% 0.0027 134.85)",
+          "oklch(95% 0.0009 134.85)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "绿灰分隔色",
+        "tonalRamp": [
+          "oklch(15% 0.0044 148.76)",
+          "oklch(26% 0.0094 148.76)",
+          "oklch(38% 0.0131 148.76)",
+          "oklch(49% 0.0145 148.76)",
+          "oklch(61% 0.0145 148.76)",
+          "oklch(72% 0.0131 148.76)",
+          "oklch(84% 0.0087 148.76)",
+          "oklch(95% 0.0029 148.76)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "应用标题",
+        "purpose": "应用名称，原生系统半粗体。"
+      },
+      "status": {
+        "displayName": "状态标题",
+        "purpose": "实际运行状态，原生系统半粗体。"
+      },
+      "body": {
+        "displayName": "正文",
+        "purpose": "正文及最多三行的可选择转写。"
+      },
+      "label": {
+        "displayName": "字段标签",
+        "purpose": "唤醒词和麦克风标签，系统中等字重。"
+      },
+      "caption": {
+        "displayName": "说明",
+        "purpose": "帮助、反馈、版本与后台行为说明。"
+      },
+      "input": {
+        "displayName": "输入",
+        "purpose": "可编辑唤醒词。"
+      }
+    },
+    "shadows": [],
+    "motion": [],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "原生主操作 · 形态预览",
+      "kind": "button",
+      "description": "测试/结束测试的原生 prominent 按钮；HTML 为示意，hover、圆角和前景以 macOS 为准。",
+      "html": "<button class=\"ds-primary\" type=\"button\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M3 1 14 8 3 15Z\"/></svg> 测试唤醒</button>",
+      "css": ".ds-primary{font-family:system-ui,-apple-system,sans-serif;font-size:13px;padding:6px 12px;min-height:32px;border:1px solid ButtonBorder;background:#215f48;color:white;}.ds-primary:hover{outline:1px solid ButtonBorder;}.ds-primary:focus-visible{outline:2px solid Highlight;outline-offset:2px;}.ds-primary:active{outline:2px solid ButtonBorder;}.ds-primary:disabled{background:ButtonFace;color:GrayText;}"
+    },
+    {
+      "name": "原生次操作 · 形态预览",
+      "kind": "button",
+      "description": "暂停或开始待命；系统按钮，预览不定义原生按钮色值。",
+      "html": "<button class=\"ds-secondary\" type=\"button\">暂停</button>",
+      "css": ".ds-secondary{font-family:system-ui,-apple-system,sans-serif;font-size:13px;padding:6px 12px;min-height:32px;border:1px solid ButtonBorder;min-width:86px;background:ButtonFace;color:ButtonText;}.ds-secondary:hover{outline:1px solid ButtonBorder;}.ds-secondary:focus-visible{outline:2px solid Highlight;outline-offset:2px;}.ds-secondary:active{outline:2px solid ButtonBorder;}.ds-secondary:disabled{color:GrayText;}"
+    },
+    {
+      "name": "唤醒词输入 · 形态预览",
+      "kind": "input",
+      "refersTo": "field-input",
+      "description": "输入框与保存同排；回车保存由原生 App 执行，此处仅展示编辑控件。",
+      "html": "<label class=\"ds-phrase-label\" for=\"ds-phrase\">唤醒词</label><div class=\"ds-phrase-row\"><input class=\"ds-phrase\" id=\"ds-phrase\" value=\"你好 skydive\" aria-describedby=\"ds-help\"><button class=\"ds-save\" type=\"button\">保存</button></div><p class=\"ds-help\" id=\"ds-help\">回车或点击保存；在句中说到即可唤醒。</p>",
+      "css": ".ds-phrase-label{display:block;font-family:system-ui,-apple-system,sans-serif;font-size:13px;font-weight:500;color:#18322b;margin-bottom:6px;}.ds-phrase-row{display:flex;gap:6px;}.ds-phrase{min-width:0;flex:1;font:16px system-ui;padding:4px 6px;color:FieldText;background:Field;border:1px solid ButtonBorder;}.ds-save{font-family:system-ui,-apple-system,sans-serif;font-size:13px;padding:6px 12px;min-height:32px;border:1px solid ButtonBorder;background:ButtonFace;color:ButtonText;}.ds-help{font:12px system-ui;color:#54695e;margin:5px 0 0;}.ds-phrase:hover,.ds-save:hover{outline:1px solid ButtonBorder;}.ds-phrase:focus-visible{outline:2px solid Highlight;outline-offset:2px;}.ds-save:focus-visible{outline:2px solid Highlight;outline-offset:2px;}.ds-save:active{outline:2px solid ButtonBorder;}"
+    },
+    {
+      "name": "麦克风 Picker · 形态预览",
+      "kind": "input",
+      "description": "系统默认/设备列表/已断开设备；HTML select 是原生 Picker 的语义示意。",
+      "html": "<label class=\"ds-mic-label\" for=\"ds-mic\">麦克风</label><select class=\"ds-mic\" id=\"ds-mic\"><option>系统默认麦克风</option><option>已断开的麦克风</option></select>",
+      "css": ".ds-mic-label{display:block;font-family:system-ui,-apple-system,sans-serif;font-size:13px;font-weight:500;color:#18322b;margin-bottom:6px;}.ds-mic{font-family:system-ui,-apple-system,sans-serif;font-size:13px;color:ButtonText;background:ButtonFace;max-width:100%;}.ds-mic:hover{outline:1px solid ButtonBorder;}.ds-mic:focus-visible{outline:2px solid Highlight;outline-offset:2px;}"
+    },
+    {
+      "name": "实际状态块 · 形态预览",
+      "kind": "custom",
+      "refersTo": "status-title",
+      "description": "状态示例，非实时监听结果。错误与暂停色由原生系统解析。",
+      "html": "<div class=\"ds-status\"><span class=\"ds-dot\" aria-hidden=\"true\"></span><div><strong class=\"ds-status-title\">Skydive 使用中</strong><p class=\"ds-status-copy\">保持现有会话，不重复打开或切换模式。会话关闭后自动恢复监听。</p><small class=\"ds-example\">设计预览 · 示例状态</small></div></div>",
+      "css": ".ds-status{display:flex;gap:10px;color:#18322b;}.ds-dot{width:7px;height:7px;border-radius:50%;background:#215f48;margin-top:5px;flex-shrink:0;}.ds-status-title{font:600 14px system-ui;}.ds-status-copy{font:12px system-ui;color:#54695e;margin:4px 0 0;}.ds-example{font:12px system-ui;color:#54695e;}"
+    },
+    {
+      "name": "底部操作 · 形态预览",
+      "kind": "custom",
+      "description": "设置与退出使用系统链接；不另建卡片或导航栏。此预览不执行退出。",
+      "html": "<div class=\"ds-footer\"><button class=\"ds-link\" type=\"button\">设置…</button><span>本地唤醒</span><button class=\"ds-link\" type=\"button\">退出</button></div>",
+      "css": ".ds-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;font:12px system-ui;color:#54695e;}.ds-link{font:13px system-ui;background:transparent;color:LinkText;border:0;padding:0;}.ds-link:hover{text-decoration:underline;}.ds-link:focus-visible{outline:2px solid Highlight;outline-offset:2px;}.ds-link:active{color:ActiveText;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "",
+    "overview": "采用用户已确认的 B 版紧凑菜单栏方向：浅色背景、深绿主操作、系统字体和原生控件。界面以状态、表单和反馈为中心，保持清楚、紧凑；不另造视觉隐喻或品牌世界。\n\n本文从 `Sources/SkydiveWake/PanelView.swift`、`AppDelegate.swift` 提取实际实现，以 `docs/design/style-guide.md` 和 `docs/design/surface-brief.md` 的已确认合同为约束，并核对 `.impeccable/review/native-main.png`、`native-permission.png` 与 `native-settings.png` 三种原生状态截图。`docs/design/previews/compact.html` 是已选方向的探索性预览，不能将其中的网页控件和桌面布景直接当作原生规范。`PRODUCT.md` 的原生平台和状态可见原则继续适用；视觉方向以已确认的 B 版合同为准。",
+    "keyCharacteristics": [
+      "浅色底与深绿操作色，状态同时使用文字说明。",
+      "固定宽度的原生菜单栏工具面板，控件和字体遵循 macOS。",
+      "设置、试说和暂停集中呈现，反馈按需要展开。",
+      "隐藏时不做持续动画或 UI 轮询。"
+    ],
+    "rules": [
+      {
+        "name": "The Status Text Rule",
+        "body": "颜色不能单独表示收听、暂停、错误或命中；必须伴随真实状态文字。",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do 沿用 B 版已确认的浅色底、深绿强调和原生系统字体。",
+      "Do 在固定宽度内允许说明换行，并通过动态高度与滚动容纳反馈。",
+      "Do 用真实文字说明状态、权限与命中结果，保留明确的暂停和退出入口。",
+      "Do 让系统管理控件圆角、焦点、禁用及非激活外观。"
+    ],
+    "donts": [
+      "Don't 将网页原型的卡片阴影、箭头、桌面布景或 350px 宽当作原生实现。",
+      "Don't 新增品牌隐喻、字体、第二套配色或装饰性持续动画。",
+      "Don't 从 Retina 截图直接复制像素尺寸，或把系统状态色冻结为自定义颜色。",
+      "Don't 用示例状态冒充真实监听，或把关闭设置窗口等同于暂停采集。"
+    ]
+  }
+}

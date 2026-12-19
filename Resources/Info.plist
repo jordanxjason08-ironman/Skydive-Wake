@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>app.skydivewake</string>
+<key>CFBundleName</key><string>Skydive Wake</string>
+<key>CFBundleDisplayName</key><string>Skydive Wake</string>
+<key>CFBundleExecutable</key><string>SkydiveWake</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>0.1.1</string>
+<key>CFBundleVersion</key><string>2</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
+<key>LSMinimumSystemVersion</key><string>26.0</string>
+<key>LSUIElement</key><true/>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSMicrophoneUsageDescription</key><string>在本机识别你设置的唤醒词，以开启 Skydive；音频仅在内存中处理，不保存录音。</string>
+<key>NSHumanReadableCopyright</key><string>Copyright © 2026 Skydive Wake contributors. MIT License.</string>
+</dict></plist>

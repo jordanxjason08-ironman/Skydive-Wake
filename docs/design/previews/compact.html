@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skydive Wake · 紧凑菜单栏方案</title>
+<style>
+:root{color-scheme:light;--paper:#f3f5f2;--ink:#18322b;--green:#215f48;--muted:#54695e;--line:#d3dcd4;--soft:#e6ece5}
+*{box-sizing:border-box}body{margin:0;width:900px;height:640px;overflow:hidden;background:var(--paper);color:var(--ink);font:13px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit;color:inherit}button{cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #93b09e;outline-offset:3px}::selection{background:#cbded0;color:var(--ink)}input{caret-color:var(--green)}svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.desktop{width:900px;height:640px;position:relative;background:#e4ebe2}.menubar{height:30px;display:flex;align-items:center;padding:0 20px;background:#f3f5f2c9;font-size:12px;gap:19px}.menubar strong{font-weight:650}.menu-right{margin-left:auto;display:flex;align-items:center;gap:18px}.tray{height:25px;width:34px;background:#d0ddd1;border-radius:5px;display:grid;place-items:center}.clock{font-variant-numeric:tabular-nums}.background-copy{position:absolute;left:47px;top:144px;width:350px}.background-copy h1{font-size:30px;font-weight:600;line-height:1.25;letter-spacing:-.025em;margin:0 0 18px}.background-copy p{font-size:15px;line-height:1.8;color:var(--muted);margin:0;max-width:29ch}.scheme{position:absolute;left:47px;bottom:45px}.scheme strong{font-size:14px;font-weight:600;display:block;margin-bottom:6px}.scheme p{color:var(--muted);margin:0;font-size:12px}.popover{position:absolute;right:44px;top:43px;width:350px;background:#fbfcf9;border-radius:14px;box-shadow:0 15px 45px #18322b26;overflow:visible}.popover:before{content:"";position:absolute;right:80px;top:-7px;width:14px;height:14px;background:#fbfcf9;transform:rotate(45deg);border-radius:2px}.head{padding:19px 20px 15px;display:flex;align-items:center;justify-content:space-between;position:relative}.app-name{font-size:16px;font-weight:650;letter-spacing:-.02em}.small-icon{width:28px;height:28px;border:0;border-radius:6px;background:transparent;display:grid;place-items:center;color:var(--muted)}.small-icon:hover{background:var(--soft)}.status{margin:0 20px 20px;display:flex;align-items:flex-start;gap:12px}.status-mark{margin-top:5px;width:8px;height:8px;background:var(--green);border-radius:50%;flex:none}.status strong{display:block;font-size:14px;font-weight:600}.status p{margin:3px 0 0;color:var(--muted);font-size:12px}.fields{padding:0 20px}label{display:block;font-weight:550;margin:0 0 6px}.phrase-wrap{position:relative}input{width:100%;height:39px;border:1px solid #becdbf;border-radius:7px;padding:8px 12px;background:#fff;font-size:16px;box-shadow:0 1px 2px #18322b07}.field-help{margin:6px 0 17px;color:var(--muted);font-size:12px}.select-wrap{position:relative}select{appearance:none;width:100%;height:35px;border:1px solid #cbd5ca;border-radius:7px;background:#fff;padding:6px 35px 6px 12px;font-size:13px}.select-wrap svg{position:absolute;right:10px;top:9px;width:15px;height:15px;pointer-events:none}.actions{display:flex;gap:8px;padding:19px 20px}.actions button{height:34px;border-radius:7px;border:0;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:550}.primary{background:var(--green);color:#fff;flex:1}.primary:hover{background:#194d39}.secondary{background:#e8ede5;color:var(--ink);width:98px}.secondary:hover{background:#dce5da}.actions svg{width:15px;height:15px}.standby{margin:0 20px;padding:12px 0 15px;border-top:1px solid #dce3d9;color:var(--muted);font-size:12px;line-height:1.65}.footer{border-top:1px solid #dce3d9;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;background:#f0f3ec;border-radius:0 0 14px 14px}.footer button{border:0;padding:5px 8px;background:transparent;border-radius:5px;font-size:12px;color:var(--muted)}.footer button:hover{background:#dfe7db}.footer .quit{color:var(--ink)}.footer span{font-size:12px;color:var(--muted);padding:0 8px}.prototype{position:absolute;left:47px;bottom:98px;display:flex;align-items:center;gap:7px;font-size:12px;color:var(--green)}.prototype:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+</style>
+</head>
+<body>
+<main class="desktop" aria-label="900 × 640 菜单栏探索性原型">
+  <header class="menubar" aria-label="示例 macOS 菜单栏">
+    <strong>访达</strong><span>文件</span><span>编辑</span><span>显示</span><span>前往</span><span>窗口</span>
+    <div class="menu-right"><div class="tray" aria-label="Skydive Wake 菜单栏入口"><svg viewBox="0 0 24 24"><path d="M6 6.5h12M8 10.5h8M10 14.5h4M12 18v2"/></svg></div><span class="clock">周六 00:12</span></div>
+  </header>
+  <section class="background-copy"><h1>唤醒，随手可及。</h1><p>从菜单栏查看待命状态，<br>一句「你好」，准备开始。</p></section>
+  <aside class="popover" aria-label="Skydive Wake 菜单栏弹出面板">
+    <div class="head"><span class="app-name">Skydive Wake</span><button class="small-icon" aria-label="打开设置"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M8 4v6M16 14v6"/></svg></button></div>
+    <div class="status"><span class="status-mark" aria-hidden="true"></span><div><strong>正在待命 <span style="font-size:12px;font-weight:400;color:var(--muted)">· 示例</span></strong><p>等待唤醒词；已有 Skydive 会话时不打扰。</p></div></div>
+    <div class="fields">
+      <label for="phrase">唤醒词</label><div class="phrase-wrap"><input id="phrase" value="你好" aria-describedby="phrase-help" spellcheck="false"></div>
+      <p class="field-help" id="phrase-help">回车保存；说到这个词即可唤醒。</p>
+      <label for="microphone">麦克风</label><div class="select-wrap"><select id="microphone"><option>系统默认麦克风</option><option>Mac 内建麦克风（示例）</option></select><svg viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></svg></div>
+    </div>
+    <div class="actions"><button class="primary" type="button"><svg viewBox="0 0 24 24"><path d="m9 5 10 7-10 7Z"/></svg>测试唤醒</button><button class="secondary" type="button"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg>暂停</button></div>
+    <p class="standby">关闭设置窗口后继续后台待命。<br>暂停或退出会停止麦克风采集。</p>
+    <div class="footer"><button type="button">设置…</button><span>本地唤醒</span><button type="button" class="quit">退出</button></div>
+  </aside>
+  <div class="prototype">探索性原型 · 状态为示例</div>
+  <div class="scheme"><strong>方案 B · 紧凑菜单栏</strong><p>此页面不访问麦克风，按钮仅展示原生 App 的交互位置。</p></div>
+</main>
+</body>
+</html>

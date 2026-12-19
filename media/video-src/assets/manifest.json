@@ -1,0 +1,10 @@
+{
+  "assets": [
+    {"file":"typing.png","origin":"Actual native Skydive Wake 0.1.1 settings screenshot from local validation, showing standby while Skydive is in typing mode; no user recording or transcript."},
+    {"file":"voice-active.png","origin":"Actual native Skydive Wake settings screenshot from local 0.1.0 active-session validation. Same compact UI used as a visual state reference; not presented as a continuous 0.1.1 live recording."},
+    {"file":"AppIcon.icns","origin":"Project-owned icon authored by scripts/icon.swift; copied from the tested App bundle."}
+  ],
+  "narration":"Original project introduction synthesized locally with the installed macOS Tingting voice; no cloned or recorded user voice.",
+  "external_downloads":false,
+  "presentation":"Real UI screenshots with illustrated instructions, not a continuous screen recording. Screenshot title bars may be cropped for video framing."
+}
